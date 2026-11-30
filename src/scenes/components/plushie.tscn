@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://62vxilyqkxb"]
+
+[ext_resource type="PackedScene" uid="uid://bos4u6mri0agg" path="res://scenes/components/campusCard.tscn" id="1_h3aw6"]
+[ext_resource type="Texture2D" uid="uid://b7y8d6r46uodl" path="res://assets/game/Objects/klaus.png" id="2_jm7g8"]
+
+[node name="Plushie" unique_id=1656820422 instance=ExtResource("1_h3aw6")]
+collectable_name = "Plushie"
+collectable_id = "plushie"
+collectable_decription = "Wow so cute one"
+
+[node name="Sprite2D" parent="." index="0" unique_id=1263282835]
+texture = ExtResource("2_jm7g8")
+
+[node name="CollisionShape2D" parent="StaticBody2D" parent_id_path=PackedInt32Array(960717804) index="0" unique_id=56008192]
+position = Vector2(-1, -4)
+
+[node name="CollisionShape2D" parent="." index="2" unique_id=1719561602]
+position = Vector2(-1, -6)

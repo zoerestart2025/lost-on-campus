@@ -1,0 +1,326 @@
+[gd_scene format=3 uid="uid://clbhdsrt6wxk8"]
+
+[ext_resource type="Script" uid="uid://b3fk78nnpy88o" path="res://autoload/soundManager/sound_manager.gd" id="1_i3yra"]
+[ext_resource type="AudioStream" uid="uid://c7gc54novoejl" path="res://assets/game/Audio/5pixels_example_se_transition.mp3" id="2_clwvi"]
+[ext_resource type="AudioStream" uid="uid://cx3ikviu85nqn" path="res://assets/game/Audio/5pixels_bgm2.mp3" id="2_vmyfj"]
+[ext_resource type="AudioStream" uid="uid://dkk8obkqrtw1i" path="res://assets/game/Audio/5pixels_example_bgm_inside.mp3" id="3_5qmgl"]
+[ext_resource type="AudioStream" uid="uid://r3jx8q745gdx" path="res://assets/game/Audio/5pixels_example_se_picked_up.mp3" id="3_v161e"]
+[ext_resource type="AudioStream" uid="uid://ct6df3b0hea0x" path="res://assets/game/Audio/5pixels_example_se_acheving.mp3" id="4_rjaah"]
+[ext_resource type="AudioStream" uid="uid://r7hye7hygdld" path="res://assets/game/Audio/5pixels_example_se_surprise.mp3" id="5_rx1ey"]
+[ext_resource type="AudioStream" uid="uid://c12yjtuycgj13" path="res://assets/game/Audio/5pixels_example_se_mad.mp3" id="5_tfrwk"]
+[ext_resource type="AudioStream" uid="uid://qn53rrgufe02" path="res://assets/game/Audio/5pixels_example_se_huh.mp3" id="6_culwi"]
+[ext_resource type="AudioStream" uid="uid://cyxsn3ra00s3r" path="res://assets/game/Audio/Hallo.m4a.mp3" id="8_1wjo5"]
+[ext_resource type="AudioStream" uid="uid://cetotym3r62gt" path="res://assets/game/Audio/Huh.m4a.mp3" id="8_rsksr"]
+[ext_resource type="AudioStream" uid="uid://b2okjg5j7mt2o" path="res://assets/game/Audio/Sup.m4a.mp3" id="9_504k7"]
+[ext_resource type="AudioStream" uid="uid://f3s457gt2q1a" path="res://assets/game/Audio/5pixels_example_walking_on_grass.wav" id="10_p7ier"]
+[ext_resource type="AudioStream" uid="uid://by21bhsjkm51h" path="res://assets/game/Audio/5pixels_example_se_screaming.mp3" id="11_1wjo5"]
+[ext_resource type="AudioStream" uid="uid://p3aq2g2uxccm" path="res://assets/game/Audio/5pixels_example_se_legend.mp3" id="11_j7r05"]
+[ext_resource type="AudioStream" uid="uid://d3m8n7pawpr0t" path="res://assets/game/Audio/5pixels_example_se_ticket_machine.wav" id="12_y8ij8"]
+[ext_resource type="AudioStream" uid="uid://bgah0gmv3e1ru" path="res://assets/game/Audio/5pixels_example_se_locked_door.wav" id="13_lkhii"]
+[ext_resource type="AudioStream" uid="uid://brpd83l5yj8ss" path="res://assets/game/Audio/5pixels_example_se_mouse_click.mp3" id="14_gi5n3"]
+[ext_resource type="AudioStream" uid="uid://diqjbqhs1frcs" path="res://assets/game/Audio/5pixels_example_se_failure.mp3" id="15_8oxau"]
+[ext_resource type="AudioStream" uid="uid://bkon8yw6xsb2c" path="res://assets/game/Audio/Yippie.m4a.mp3" id="17_b60li"]
+[ext_resource type="AudioStream" uid="uid://b5nro44ae15ws" path="res://assets/game/Audio/67.m4a.mp3" id="18_ph8w3"]
+[ext_resource type="AudioStream" uid="uid://duehniah75fx7" path="res://assets/game/Audio/5pixels_example_se_stomach-growling.mp3" id="19_ph8w3"]
+[ext_resource type="AudioStream" uid="uid://dvehotn3pm7w7" path="res://assets/game/Audio/faaah.mp3" id="21_0x3o6"]
+[ext_resource type="AudioStream" uid="uid://dbvk3klsl6wfg" path="res://assets/game/Audio/vine-boom.mp3" id="22_p5c1q"]
+[ext_resource type="AudioStream" uid="uid://cfqbhg6s4rmlp" path="res://assets/game/Audio/cinematic.mp3" id="23_p5c1q"]
+
+[sub_resource type="Animation" id="Animation_rjaah"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("transition:volume_db")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_r8tf1"]
+resource_name = "fade_in"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("transition:volume_db")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 0.0]
+}
+
+[sub_resource type="Animation" id="Animation_rx1ey"]
+resource_name = "fade_out"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("transition:volume_db")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, -80.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_culwi"]
+_data = {
+&"RESET": SubResource("Animation_rjaah"),
+&"fade_in": SubResource("Animation_r8tf1"),
+&"fade_out": SubResource("Animation_rx1ey")
+}
+
+[sub_resource type="Animation" id="Animation_clwvi"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("%SlideshowBGM:volume_db")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("%outside:volume_db")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("%inside:volume_db")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_1wjo5"]
+resource_name = "fade_in"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("%outside:volume_db")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [-80.0, 0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("%inside:volume_db")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [-80.0, 0.0]
+}
+
+[sub_resource type="Animation" id="Animation_v161e"]
+resource_name = "fade_out"
+length = 2.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("%SlideshowBGM:volume_db")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, -80.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_rjaah"]
+_data = {
+&"RESET": SubResource("Animation_clwvi"),
+&"fade_in": SubResource("Animation_1wjo5"),
+&"fade_out": SubResource("Animation_v161e")
+}
+
+[node name="SoundManager" type="Node2D" unique_id=1198796302]
+process_mode = 3
+script = ExtResource("1_i3yra")
+
+[node name="SFX" type="Node2D" parent="." unique_id=613162828]
+
+[node name="transition" type="AudioStreamPlayer2D" parent="SFX" unique_id=27905871]
+unique_name_in_owner = true
+stream = ExtResource("2_clwvi")
+
+[node name="sfx_fader" type="AnimationPlayer" parent="SFX" unique_id=1330583451]
+unique_name_in_owner = true
+libraries/ = SubResource("AnimationLibrary_culwi")
+
+[node name="common" type="AudioStreamPlayer2D" parent="SFX" unique_id=334268681]
+unique_name_in_owner = true
+stream = ExtResource("3_v161e")
+volume_db = 7.0
+bus = &"SFX"
+
+[node name="achieving" type="AudioStreamPlayer2D" parent="SFX" unique_id=910339754]
+unique_name_in_owner = true
+stream = ExtResource("4_rjaah")
+bus = &"SFX"
+
+[node name="mad" type="AudioStreamPlayer2D" parent="SFX" unique_id=575703435]
+unique_name_in_owner = true
+stream = ExtResource("5_tfrwk")
+volume_db = 6.078
+bus = &"SFX"
+
+[node name="surprise" type="AudioStreamPlayer2D" parent="SFX" unique_id=609572554]
+unique_name_in_owner = true
+stream = ExtResource("5_rx1ey")
+volume_db = 4.997
+bus = &"SFX"
+
+[node name="huh" type="AudioStreamPlayer2D" parent="SFX" unique_id=1386424358]
+unique_name_in_owner = true
+stream = ExtResource("6_culwi")
+bus = &"SFX"
+
+[node name="huhZ" type="AudioStreamPlayer2D" parent="SFX" unique_id=197665785]
+unique_name_in_owner = true
+stream = ExtResource("8_rsksr")
+volume_db = 8.104
+bus = &"SFX"
+
+[node name="greeting1" type="AudioStreamPlayer2D" parent="SFX" unique_id=1765713807]
+unique_name_in_owner = true
+stream = ExtResource("8_1wjo5")
+volume_db = 5.0
+bus = &"SFX"
+
+[node name="greeting2" type="AudioStreamPlayer2D" parent="SFX" unique_id=1502946770]
+unique_name_in_owner = true
+stream = ExtResource("9_504k7")
+volume_db = 5.0
+bus = &"SFX"
+
+[node name="walking_on_grass1" type="AudioStreamPlayer2D" parent="SFX" unique_id=1195735368]
+unique_name_in_owner = true
+stream = ExtResource("10_p7ier")
+volume_db = -3.0
+bus = &"SFX"
+
+[node name="walking_on_grass2" type="AudioStreamPlayer2D" parent="SFX" unique_id=348214782]
+unique_name_in_owner = true
+volume_db = -3.0
+bus = &"SFX"
+
+[node name="epic" type="AudioStreamPlayer2D" parent="SFX" unique_id=1617975194]
+unique_name_in_owner = true
+stream = ExtResource("11_1wjo5")
+bus = &"SFX"
+
+[node name="legend" type="AudioStreamPlayer2D" parent="SFX" unique_id=331837515]
+unique_name_in_owner = true
+stream = ExtResource("11_j7r05")
+volume_db = 5.0
+bus = &"SFX"
+
+[node name="ticket_machine" type="AudioStreamPlayer2D" parent="SFX" unique_id=1206538639]
+unique_name_in_owner = true
+stream = ExtResource("12_y8ij8")
+bus = &"SFX"
+
+[node name="locked_door" type="AudioStreamPlayer2D" parent="SFX" unique_id=104014142]
+unique_name_in_owner = true
+stream = ExtResource("13_lkhii")
+bus = &"SFX"
+
+[node name="click" type="AudioStreamPlayer2D" parent="SFX" unique_id=1386762758]
+unique_name_in_owner = true
+stream = ExtResource("14_gi5n3")
+volume_db = 11.375
+
+[node name="failure" type="AudioStreamPlayer2D" parent="SFX" unique_id=2110527060]
+unique_name_in_owner = true
+stream = ExtResource("15_8oxau")
+
+[node name="yipiee" type="AudioStreamPlayer2D" parent="SFX" unique_id=1809221895]
+unique_name_in_owner = true
+stream = ExtResource("17_b60li")
+volume_db = 8.779
+
+[node name="sixSeven" type="AudioStreamPlayer2D" parent="SFX" unique_id=2034092311]
+unique_name_in_owner = true
+stream = ExtResource("18_ph8w3")
+volume_db = 15.512
+
+[node name="stomach_growl" type="AudioStreamPlayer2D" parent="SFX" unique_id=1260833371]
+unique_name_in_owner = true
+stream = ExtResource("19_ph8w3")
+volume_db = 16.704
+
+[node name="faaah" type="AudioStreamPlayer2D" parent="SFX" unique_id=420723365]
+unique_name_in_owner = true
+stream = ExtResource("21_0x3o6")
+volume_db = 7.0
+
+[node name="boom" type="AudioStreamPlayer2D" parent="SFX" unique_id=292133254]
+unique_name_in_owner = true
+stream = ExtResource("22_p5c1q")
+volume_db = 7.0
+
+[node name="sup" type="AudioStreamPlayer2D" parent="SFX" unique_id=1325734592]
+unique_name_in_owner = true
+stream = ExtResource("9_504k7")
+volume_db = 17.0
+
+[node name="cinematic" type="AudioStreamPlayer2D" parent="SFX" unique_id=1096708431]
+unique_name_in_owner = true
+stream = ExtResource("23_p5c1q")
+volume_db = 10.0
+
+[node name="BGM" type="Node2D" parent="." unique_id=657196398]
+
+[node name="outside" type="AudioStreamPlayer2D" parent="BGM" unique_id=492861367]
+unique_name_in_owner = true
+stream = ExtResource("2_vmyfj")
+
+[node name="inside" type="AudioStreamPlayer2D" parent="BGM" unique_id=193179744]
+unique_name_in_owner = true
+stream = ExtResource("3_5qmgl")
+
+[node name="bgm_fader" type="AnimationPlayer" parent="BGM" unique_id=797350300]
+unique_name_in_owner = true
+libraries/ = SubResource("AnimationLibrary_rjaah")
+
+[node name="SlideshowBGM" type="AudioStreamPlayer" parent="." unique_id=621836899]
+unique_name_in_owner = true
+
+[node name="ssbgm_fader" type="AnimationPlayer" parent="SlideshowBGM" unique_id=248516795]
+unique_name_in_owner = true
+root_node = NodePath("../../BGM")
+libraries/ = SubResource("AnimationLibrary_rjaah")

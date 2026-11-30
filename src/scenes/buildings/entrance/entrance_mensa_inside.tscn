@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://bdfexs1ocbnk4"]
+
+[ext_resource type="PackedScene" uid="uid://dg10n2sxc4u7w" path="res://scenes/buildings/entrance/entrance.tscn" id="1_ep82n"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ep82n"]
+size = Vector2(41.046875, 26.5625)
+
+[node name="EntranceMensaInside" unique_id=1770053568 instance=ExtResource("1_ep82n")]
+
+[node name="CollisionShape2D" parent="." index="1" unique_id=482849911]
+shape = SubResource("RectangleShape2D_ep82n")

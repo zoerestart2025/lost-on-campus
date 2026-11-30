@@ -1,0 +1,56 @@
+[gd_scene format=3 uid="uid://c8tuh7ie44xbj"]
+
+[ext_resource type="Script" uid="uid://cqy1ko7cvxv1l" path="res://autoload/uiWindow/message_window.gd" id="1_102gx"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ceoj2"]
+bg_color = Color(0, 0.08627451, 0.16470589, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.49411765, 0.37254903, 0, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+expand_margin_left = 12.0
+expand_margin_right = 12.0
+
+[node name="MessageWindow" type="CanvasLayer" unique_id=1443255262]
+layer = 10
+script = ExtResource("1_102gx")
+
+[node name="Panel" type="Panel" parent="." unique_id=223177938]
+z_index = 10
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.88600004
+anchor_right = 0.5
+anchor_bottom = 0.88600004
+offset_left = -177.0
+offset_top = -51.960022
+offset_right = 176.0
+offset_bottom = 24.039978
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_ceoj2")
+
+[node name="Label" type="Label" parent="Panel" unique_id=1774297983]
+unique_name_in_owner = true
+z_index = 10
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -173.5
+offset_top = -35.5
+offset_right = 173.5
+offset_bottom = 35.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 17
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2

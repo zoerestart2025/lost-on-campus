@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://dtnu4di54jgrc"]
+
+[ext_resource type="Texture2D" uid="uid://dubqsyxvgfd46" path="res://assets/game/Campus/inside_building.jpeg" id="1_7mq3q"]
+
+[node name="InsideCampusBuilding" type="Node2D" unique_id=895154001]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=592741674]
+texture = ExtResource("1_7mq3q")
+
+[node name="Marker2D" type="Marker2D" parent="." unique_id=91819992]

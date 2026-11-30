@@ -1,0 +1,75 @@
+[gd_scene format=3 uid="uid://1y0kudprx45k"]
+
+[ext_resource type="Texture2D" uid="uid://c0qh8n2pj3wd2" path="res://assets/game/Campus/dormitory_interior_pixel.svg" id="1_8dcv2"]
+[ext_resource type="PackedScene" uid="uid://dg10n2sxc4u7w" path="res://scenes/buildings/entrance/entrance.tscn" id="2_q65vb"]
+[ext_resource type="PackedScene" uid="uid://dbnx1mc64kqaq" path="res://scenes/characters/npc/npc_final.tscn" id="3_ch5m0"]
+[ext_resource type="PackedScene" uid="uid://bwrk3uffdf2of" path="res://scenes/characters/npc/npc.tscn" id="4_pc6tm"]
+[ext_resource type="Script" uid="uid://boaqkk0vr18px" path="res://scenes/characters/npc/npc_landlord.gd" id="5_v5rh0"]
+[ext_resource type="Script" uid="uid://m1wm10utdl0r" path="res://scenes/characters/npc/npc_nellie.gd" id="6_ge1aa"]
+[ext_resource type="Script" uid="uid://behrifym1qjof" path="res://scenes/characters/npc/npc_leo.gd" id="7_msnj4"]
+[ext_resource type="Script" path="res://scenes/characters/npc/npc_professor_dorm.gd" id="8_31thn"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_8dcv2"]
+normal = Vector2(1, 0)
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_iiikq"]
+normal = Vector2(0, 1)
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_p7evo"]
+normal = Vector2(-1, 0)
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_1ryv3"]
+distance = 56.0
+
+[node name="Dorm" type="Node2D" unique_id=309417234]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=58043675]
+position = Vector2(800, 552)
+texture = ExtResource("1_8dcv2")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1795026549]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=458168799]
+position = Vector2(8, 56)
+shape = SubResource("WorldBoundaryShape2D_8dcv2")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="StaticBody2D" unique_id=2047734467]
+position = Vector2(8, 56)
+shape = SubResource("WorldBoundaryShape2D_iiikq")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="StaticBody2D" unique_id=1745325392]
+position = Vector2(1592, 1032)
+shape = SubResource("WorldBoundaryShape2D_p7evo")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="StaticBody2D" unique_id=60380479]
+position = Vector2(1592, 1088)
+shape = SubResource("WorldBoundaryShape2D_1ryv3")
+
+[node name="Entrance" parent="." unique_id=1770053568 instance=ExtResource("2_q65vb")]
+position = Vector2(749, 1038)
+target_scene_path = "uid://bw54j4od686tr"
+spawn_point_name = "OutsideDorm"
+required_item_name = "Campus Card"
+required_item_id = "campus_card_0"
+
+[node name="InsideDorm" type="Marker2D" parent="." unique_id=1033302698]
+position = Vector2(749, 1014)
+
+[node name="NpcFinal" parent="." unique_id=1207392016 instance=ExtResource("3_ch5m0")]
+position = Vector2(81, 281)
+
+[node name="Landlord" parent="." unique_id=1953018260 instance=ExtResource("4_pc6tm")]
+position = Vector2(1248, 895)
+script = ExtResource("5_v5rh0")
+
+[node name="Sara" parent="." unique_id=1048594453 instance=ExtResource("4_pc6tm")]
+position = Vector2(110, 925)
+script = ExtResource("6_ge1aa")
+
+[node name="Leo" parent="." unique_id=436440756 instance=ExtResource("4_pc6tm")]
+position = Vector2(1470, 210)
+script = ExtResource("7_msnj4")
+
+[node name="ProfessorDorm" parent="." unique_id=1043590220 instance=ExtResource("4_pc6tm")]
+position = Vector2(759, 259)
+script = ExtResource("8_31thn")

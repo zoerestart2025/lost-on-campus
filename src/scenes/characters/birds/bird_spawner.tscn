@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://bb0mc83qfsu3c"]
+
+[ext_resource type="Script" uid="uid://b5bklpb2grare" path="res://scenes/characters/birds/bird_spawner.gd" id="1_dyeg6"]
+
+[node name="BirdSpawner" type="Node2D" unique_id=640184419]
+script = ExtResource("1_dyeg6")
+min_wait = 1.0
+max_wait = 1.0

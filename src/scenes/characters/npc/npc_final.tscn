@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://dbnx1mc64kqaq"]
+
+[ext_resource type="PackedScene" uid="uid://bwrk3uffdf2of" path="res://scenes/characters/npc/npc.tscn" id="1_v35wn"]
+[ext_resource type="Script" uid="uid://bgl3m4ilywpyr" path="res://scenes/characters/npc/npc_final.gd" id="2_irlhh"]
+
+[node name="NpcFinal" unique_id=1207392016 instance=ExtResource("1_v35wn")]
+script = ExtResource("2_irlhh")

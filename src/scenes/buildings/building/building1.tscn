@@ -1,0 +1,18 @@
+[gd_scene format=4 uid="uid://cdfd3fjw06267"]
+
+[ext_resource type="TileSet" uid="uid://cfj4c6n2but6m" path="res://tilesets/house_tile_set.tres" id="1_7gfh7"]
+[ext_resource type="PackedScene" uid="uid://dg10n2sxc4u7w" path="res://scenes/buildings/entrance/entrance.tscn" id="2_ljbbh"]
+
+[node name="Building1" type="Node2D" unique_id=379998257]
+position = Vector2(-34, -60)
+
+[node name="BuildingTailmap" type="Node2D" parent="." unique_id=1304476277]
+
+[node name="Walls" type="TileMapLayer" parent="BuildingTailmap" unique_id=14000527]
+tile_map_data = PackedByteArray("AAAAAAEAAQABAAIAAAACAAEAAQABAAIAAAD//wEAAQAAAAIAAAADAAEAAQACAAIAAAAAAAAAAQADAAIAAAAAAP//AQADAAIAAAABAAAAAQADAAIAAAABAP//AQADAAIAAAABAP7/AQADAAIAAAACAAAAAQADAAIAAAADAAAAAQACAAEAAAADAP//AQACAAEAAAADAP7/AQACAAEAAAD//wAAAQAAAAEAAAD/////AQAAAAEAAAACAP7/AQADAAIAAAACAP//AQADAAIAAAADAP3/AQACAAEAAAADAPz/AQACAAEAAAADAPv/AQACAAAAAAACAPv/AQADAAIAAAABAPv/AQADAAIAAAAAAPv/AQADAAIAAAD///v/AQAAAAAAAAD///z/AQAAAAEAAAD///3/AQAAAAEAAAD///7/AQAAAAEAAAAAAP3/AQADAAIAAAAAAP7/AQADAAIAAAABAP3/AQADAAIAAAACAP3/AQADAAIAAAACAPz/AQADAAIAAAABAPz/AQADAAIAAAAAAPz/AQADAAIAAAA=")
+tile_set = ExtResource("1_7gfh7")
+
+[node name="Entrance" parent="." unique_id=1770053568 instance=ExtResource("2_ljbbh")]
+position = Vector2(24, 23)
+target_scene_path = "uid://cyed1y6ecflv0"
+spawn_point_name = "FromOutsideOfBuilding1"

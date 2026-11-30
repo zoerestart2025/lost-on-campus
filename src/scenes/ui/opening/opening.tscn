@@ -1,0 +1,86 @@
+[gd_scene format=3 uid="uid://hin3cdhbppwx"]
+
+[ext_resource type="Script" uid="uid://dvf8actx8x6da" path="res://scenes/ui/opening/opening.gd" id="1_2v71h"]
+[ext_resource type="Texture2D" uid="uid://d4difh6a2ix7c" path="res://assets/game/UI/search_engine.png" id="2_00080"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_2v71h"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_8m5bd"]
+
+[sub_resource type="FontVariation" id="FontVariation_6quj5"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3mobb"]
+bg_color = Color(0.81, 0.16199999, 0.16199999, 1)
+corner_radius_top_left = 9
+corner_radius_top_right = 9
+corner_radius_bottom_right = 9
+corner_radius_bottom_left = 9
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_00080"]
+bg_color = Color(0.9843137, 0.43529412, 0.41960785, 1)
+corner_radius_top_left = 9
+corner_radius_top_right = 9
+corner_radius_bottom_right = 9
+corner_radius_bottom_left = 9
+
+[sub_resource type="InputEventKey" id="InputEventKey_8m5bd"]
+device = -1
+pressed = true
+keycode = 4194309
+
+[sub_resource type="Shortcut" id="Shortcut_7jcmb"]
+events = [SubResource("InputEventKey_8m5bd")]
+
+[node name="Opening" type="CanvasLayer" unique_id=1698265718]
+layer = 10
+script = ExtResource("1_2v71h")
+target_scene_path = "uid://wfmovg43fj2"
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=2143891383]
+offset_right = 640.0
+offset_bottom = 360.0
+texture = ExtResource("2_00080")
+expand_mode = 3
+
+[node name="LineEdit" type="LineEdit" parent="." unique_id=503843377]
+unique_name_in_owner = true
+offset_left = 119.0
+offset_top = 171.0
+offset_right = 459.0
+offset_bottom = 248.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_selected_color = Color(0.011062828, 0.056114703, 0.0712413, 1)
+theme_override_colors/caret_color = Color(0.0039106417, 0.028571786, 0.040904358, 1)
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxEmpty_2v71h")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_8m5bd")
+placeholder_text = "TH Aschaffenburg"
+caret_blink = true
+
+[node name="Button" type="Button" parent="." unique_id=543600980]
+offset_left = 481.0
+offset_top = 189.0
+offset_right = 586.0
+offset_bottom = 231.0
+theme_override_colors/font_color = Color(0.9861867, 0.98417217, 0.982683, 1)
+theme_override_fonts/font = SubResource("FontVariation_6quj5")
+theme_override_font_sizes/font_size = 17
+theme_override_styles/normal = SubResource("StyleBoxFlat_3mobb")
+theme_override_styles/hover = SubResource("StyleBoxFlat_00080")
+shortcut = SubResource("Shortcut_7jcmb")
+text = "Search"
+
+[node name="ErrorLabel" type="Label" parent="." unique_id=1955062668]
+unique_name_in_owner = true
+visible = false
+offset_left = 195.0
+offset_top = 318.0
+offset_right = 442.0
+offset_bottom = 341.0
+theme_override_colors/font_color = Color(1, 0.39999998, 0.39999998, 1)
+text = "Wrong answer. Please try again."
+
+[connection signal="text_changed" from="LineEdit" to="." method="_on_line_edit_text_changed"]
+[connection signal="text_submitted" from="LineEdit" to="." method="_on_line_edit_text_submitted"]
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="Button" to="Button" method="_on_pressed"]

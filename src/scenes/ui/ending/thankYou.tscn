@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://bp38855rw2wwb"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fyf28"]
+bg_color = Color(0, 0, 0, 1)
+
+[node name="ExampleScene" type="CanvasLayer" unique_id=534761821]
+
+[node name="Panel" type="Panel" parent="." unique_id=1074963436]
+offset_right = 640.0
+offset_bottom = 360.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_fyf28")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel" unique_id=1866075051]
+layout_mode = 0
+offset_right = 640.0
+offset_bottom = 360.0
+alignment = 1
+
+[node name="Label" type="Label" parent="Panel/VBoxContainer" unique_id=1029884608]
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+text = "Thank you for getting 
+Lost on Campus."
+horizontal_alignment = 1

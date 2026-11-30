@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://b8vpgferxs4ow"]
+
+[ext_resource type="PackedScene" uid="uid://bw54j4od686tr" path="res://scenes/campus/campus_map.tscn" id="1_du1t6"]
+
+[node name="MainCampus" type="Node2D" unique_id=1355382861 groups=["outside"]]
+
+[node name="CampusMap" parent="." unique_id=1765159348 instance=ExtResource("1_du1t6")]
+metadata/_edit_lock_ = true

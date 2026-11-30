@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://6hruanw6v12k"]
+
+[ext_resource type="Script" uid="uid://bet2eegxs87vd" path="res://scenes/components/ticket_machine.gd" id="1_i15mw"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cq5qf"]
+size = Vector2(86.5, 20)
+
+[node name="TicketMachine" type="Node2D" unique_id=1467590858]
+script = ExtResource("1_i15mw")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=2014471282]
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=535837250]
+position = Vector2(0.75, 1)
+shape = SubResource("RectangleShape2D_cq5qf")
+debug_color = Color(0.73918074, 0.22074962, 1, 0.41960785)
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="body_exited" from="Area2D" to="." method="_on_area_2d_body_exited"]

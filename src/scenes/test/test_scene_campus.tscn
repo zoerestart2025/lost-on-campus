@@ -1,0 +1,159 @@
+[gd_scene format=3 uid="uid://23wv14nimdt4"]
+
+[ext_resource type="Script" uid="uid://batjbubafbcqc" path="res://scenes/test/test_scene_campus.gd" id="1_qrf1m"]
+[ext_resource type="Texture2D" uid="uid://cp4mthgkme861" path="res://assets/game/Campus/campus.jpeg" id="1_skf3s"]
+[ext_resource type="PackedScene" uid="uid://bwrk3uffdf2of" path="res://scenes/characters/npc/npc.tscn" id="2_vbpbe"]
+[ext_resource type="Script" uid="uid://ca3py8j42dy8t" path="res://scenes/characters/npc/npc2.gd" id="3_2fst5"]
+[ext_resource type="Script" uid="uid://b6yobx48lf8xi" path="res://scenes/characters/npc/npc1.gd" id="3_ob8qm"]
+[ext_resource type="PackedScene" uid="uid://dg10n2sxc4u7w" path="res://scenes/buildings/entrance/entrance.tscn" id="3_vehmj"]
+[ext_resource type="Script" uid="uid://bu1rnnxhdieky" path="res://scenes/characters/npc/npc3.gd" id="4_t3vww"]
+[ext_resource type="PackedScene" uid="uid://bos4u6mri0agg" path="res://scenes/components/campusCard.tscn" id="4_vbpbe"]
+[ext_resource type="PackedScene" uid="uid://3qlxgb7agpg0" path="res://scenes/components/bazooka.tscn" id="7_1cwtr"]
+[ext_resource type="PackedScene" uid="uid://dylssfvkpoem0" path="res://scenes/buildings/entrance/portal.tscn" id="10_3kpw1"]
+[ext_resource type="PackedScene" uid="uid://bb0mc83qfsu3c" path="res://scenes/characters/birds/bird_spawner.tscn" id="11_83cxt"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_vehmj"]
+normal = Vector2(1, 0)
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_vbpbe"]
+normal = Vector2(0, 1)
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_2fst5"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_t3vww"]
+normal = Vector2(-1, 0)
+
+[node name="TestSceneCampus" type="Node2D" unique_id=666633409 groups=["outside"]]
+position = Vector2(-2, 2)
+script = ExtResource("1_qrf1m")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=2057502161]
+
+[node name="Sprite2D" type="Sprite2D" parent="StaticBody2D" unique_id=451700899]
+position = Vector2(799.5, 550.5)
+scale = Vector2(0.9993749, 1.0377716)
+texture = ExtResource("1_skf3s")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=437624754]
+shape = SubResource("WorldBoundaryShape2D_vehmj")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="StaticBody2D" unique_id=1648604826]
+shape = SubResource("WorldBoundaryShape2D_vbpbe")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="StaticBody2D" unique_id=1966948361]
+position = Vector2(1600, 1100)
+shape = SubResource("WorldBoundaryShape2D_2fst5")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="StaticBody2D" unique_id=187186885]
+position = Vector2(1600, 1100)
+shape = SubResource("WorldBoundaryShape2D_t3vww")
+
+[node name="Npc1" parent="StaticBody2D" unique_id=1207392016 instance=ExtResource("2_vbpbe")]
+position = Vector2(156, 472)
+script = ExtResource("3_ob8qm")
+
+[node name="Npc2" parent="StaticBody2D" unique_id=658122262 instance=ExtResource("2_vbpbe")]
+position = Vector2(206, 289)
+script = ExtResource("3_2fst5")
+
+[node name="Npc3" parent="StaticBody2D" unique_id=929748146 instance=ExtResource("2_vbpbe")]
+position = Vector2(625, 391)
+script = ExtResource("4_t3vww")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="StaticBody2D" unique_id=1011407484]
+position = Vector2(-2, 4)
+polygon = PackedVector2Array(174, 288, 138, 288, 138, 250, 437, 251, 438, 289, 337, 290, 337, 276, 325, 276, 248, 276, 237, 263, 174, 263)
+
+[node name="CollisionPolygon2D2" type="CollisionPolygon2D" parent="StaticBody2D" unique_id=357604816]
+position = Vector2(813, -28)
+polygon = PackedVector2Array(162, 301, 71, 292, 70, 242, 486, 250, 481, 296, 338, 300, 311, 297, 313, 263, 237, 262, 227, 298, 174, 301)
+
+[node name="OutsideOfBuilding1" type="Marker2D" parent="." unique_id=620056137]
+position = Vector2(286, 309)
+
+[node name="OutsideOfBuilding2" type="Marker2D" parent="." unique_id=649096749]
+position = Vector2(1086, 300)
+
+[node name="SpawnPoint" type="Marker2D" parent="." unique_id=667086662]
+position = Vector2(94, 72)
+
+[node name="CampusCard" parent="." unique_id=1656820422 instance=ExtResource("4_vbpbe")]
+position = Vector2(450, 394)
+collectable_id = "campus_card_0"
+collectable_decription = "You can use this on building 1"
+collectable_icon = "res://assets/game/Objects/egg_item.png"
+collectable_sfx = "common"
+
+[node name="Bazooka" parent="." unique_id=1895478326 instance=ExtResource("7_1cwtr")]
+position = Vector2(339, 504)
+collectable_name = "Super Duper Bass Boosted Bazooka"
+collectable_id = "Bazooka"
+collectable_decription = "Great against evil monkeys"
+collectable_icon = "res://assets/game/Objects/bazooka.png"
+collectable_sfx = "legend"
+
+[node name="Bazooka3" parent="." unique_id=2025652107 instance=ExtResource("7_1cwtr")]
+position = Vector2(218, 584)
+collectable_name = "Super Duper Bass Boosted Bazooka"
+collectable_id = "Bazooka3"
+collectable_decription = "Great against evil monkeys"
+collectable_icon = "res://assets/game/Objects/bazooka.png"
+
+[node name="Bazooka2" parent="." unique_id=446021799 instance=ExtResource("7_1cwtr")]
+position = Vector2(405, 590)
+collectable_name = "Duper Bass Boosted Bazooka"
+collectable_id = "Bazooka2"
+collectable_decription = "Great againzdcasd cz dsst evil monkeys"
+collectable_icon = "res://assets/game/Objects/bazooka.png"
+
+[node name="Entrance" parent="." unique_id=1770053568 instance=ExtResource("3_vehmj")]
+position = Vector2(288, 274)
+target_scene_path = "uid://cyed1y6ecflv0"
+spawn_point_name = "FromOutsideOfBuilding1"
+required_item_name = "Campus Card"
+required_item_id = "campus_card_0"
+entered_flag = "player has entered building"
+
+[node name="Portal" parent="." unique_id=1566865270 instance=ExtResource("10_3kpw1")]
+position = Vector2(565, 47)
+
+[node name="PortalEntrance" parent="." unique_id=898204760 instance=ExtResource("3_vehmj")]
+position = Vector2(560, 45)
+scale = Vector2(0.8, 0.8)
+target_scene_path = "uid://db8stmlqi8k2n"
+entered_flag = "portal_entered"
+
+[node name="BirdSpawner" parent="." unique_id=640184419 instance=ExtResource("11_83cxt")]
+position = Vector2(708, 60)
+
+[node name="Entrance2" parent="." unique_id=1937836809 instance=ExtResource("3_vehmj")]
+position = Vector2(1085, 249.00002)
+scale = Vector2(3, 3)
+target_scene_path = "uid://d0fpkwbwywrey"
+spawn_point_name = "FromOutsideOfBuilding2"
+required_item_name = "Campus Card with 50 euros"
+required_item_id = "campus_card_50"
+
+[node name="OutsideMensa" type="Marker2D" parent="." unique_id=2034150935]
+position = Vector2(625, 323)
+
+[node name="OutsideDorm" type="Marker2D" parent="." unique_id=668745401]
+position = Vector2(906, 1022)
+
+[node name="EntranceMensa" parent="." unique_id=662098249 instance=ExtResource("3_vehmj")]
+position = Vector2(625, 296)
+target_scene_path = "uid://ccdnqlw53decp"
+spawn_point_name = "InsideMensa"
+required_item_name = "Campus Card"
+required_item_id = "campus_card_0"
+
+[node name="EntranceDorm" parent="." unique_id=930033955 instance=ExtResource("3_vehmj")]
+position = Vector2(906, 995)
+target_scene_path = "uid://1y0kudprx45k"
+spawn_point_name = "InsideDorm"
+required_item_name = "Campus Card"
+required_item_id = "campus_card_0"
+
+[connection signal="body_exited" from="Bazooka" to="Bazooka" method="_on_body_exited"]
+[connection signal="body_exited" from="Bazooka3" to="Bazooka3" method="_on_body_exited"]
+[connection signal="body_exited" from="Bazooka2" to="Bazooka2" method="_on_body_exited"]

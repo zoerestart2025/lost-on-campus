@@ -1,0 +1,122 @@
+[gd_scene format=3 uid="uid://cqbf8rcqou87t"]
+
+[ext_resource type="Script" uid="uid://bedhijn17uxxb" path="res://scenes/characters/birds/bird.gd" id="1_0gd3y"]
+[ext_resource type="Texture2D" uid="uid://cvetqu1r6xkqc" path="res://assets/game/Spritesheets/bird-down.png" id="2_ku1sp"]
+[ext_resource type="Texture2D" uid="uid://ccjhxc1sf4cby" path="res://assets/game/Spritesheets/bird-northwest.png" id="3_il1im"]
+[ext_resource type="Texture2D" uid="uid://brfwktne4dbv2" path="res://assets/game/Spritesheets/bird-southeast.png" id="4_fvy4g"]
+[ext_resource type="Texture2D" uid="uid://cxtreip182nk1" path="res://assets/game/Spritesheets/bird-up.png" id="5_4eh6u"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_trtyr"]
+atlas = ExtResource("2_ku1sp")
+region = Rect2(0, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dcxgn"]
+atlas = ExtResource("2_ku1sp")
+region = Rect2(48, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jri8m"]
+atlas = ExtResource("2_ku1sp")
+region = Rect2(96, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_60bm4"]
+atlas = ExtResource("3_il1im")
+region = Rect2(0, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_njfh8"]
+atlas = ExtResource("3_il1im")
+region = Rect2(48, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gmhwf"]
+atlas = ExtResource("3_il1im")
+region = Rect2(96, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8vssp"]
+atlas = ExtResource("4_fvy4g")
+region = Rect2(0, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pno7i"]
+atlas = ExtResource("4_fvy4g")
+region = Rect2(48, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_664hy"]
+atlas = ExtResource("4_fvy4g")
+region = Rect2(96, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hhf8b"]
+atlas = ExtResource("5_4eh6u")
+region = Rect2(0, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6g2qm"]
+atlas = ExtResource("5_4eh6u")
+region = Rect2(48, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gc27m"]
+atlas = ExtResource("5_4eh6u")
+region = Rect2(96, 0, 48, 48)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_f6tf8"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_trtyr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dcxgn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jri8m")
+}],
+"loop": true,
+"name": &"bird_down",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_60bm4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_njfh8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gmhwf")
+}],
+"loop": true,
+"name": &"bird_northwest",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8vssp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pno7i")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_664hy")
+}],
+"loop": true,
+"name": &"bird_southeast",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hhf8b")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6g2qm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gc27m")
+}],
+"loop": true,
+"name": &"bird_up",
+"speed": 10.0
+}]
+
+[node name="Bird" type="Node2D" unique_id=1569189051]
+script = ExtResource("1_0gd3y")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=90602136]
+z_index = 99
+sprite_frames = SubResource("SpriteFrames_f6tf8")
+animation = &"bird_up"

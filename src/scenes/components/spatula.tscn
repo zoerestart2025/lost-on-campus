@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://eryr7mhq2520"]
+
+[ext_resource type="PackedScene" uid="uid://bos4u6mri0agg" path="res://scenes/components/campusCard.tscn" id="1_7e3gd"]
+[ext_resource type="Texture2D" uid="uid://4a6y5ywwecc5" path="res://assets/game/Objects/spatula.png" id="2_f7toe"]
+
+[node name="Spatula" unique_id=1656820422 instance=ExtResource("1_7e3gd")]
+collision_layer = 3
+collision_mask = 3
+collectable_name = "Spatula"
+collectable_id = "spatula"
+collectable_decription = "A nice looking spatula. I wonder how much this goes for in the black market?"
+collectable_icon = "uid://4a6y5ywwecc5"
+collectable_sfx = "common"
+
+[node name="Sprite2D" parent="." index="0" unique_id=1263282835]
+z_index = 1
+texture = ExtResource("2_f7toe")
+
+[node name="StaticBody2D" parent="." index="1" unique_id=960717804]
+collision_layer = 3
+collision_mask = 3

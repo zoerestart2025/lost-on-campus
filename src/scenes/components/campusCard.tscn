@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://bos4u6mri0agg"]
+
+[ext_resource type="Script" uid="uid://p8xx8p3xsbqg" path="res://scenes/components/collectable_component.gd" id="1_14mdg"]
+[ext_resource type="Texture2D" uid="uid://d0ipkhoon638b" path="res://assets/game/Objects/egg_item.png" id="2_nhysb"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_28gy5"]
+radius = 7.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_reshh"]
+
+[node name="CampusCard" type="Area2D" unique_id=1656820422]
+collision_layer = 32
+collision_mask = 2
+script = ExtResource("1_14mdg")
+collectable_name = "Campus Card"
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1263282835]
+position = Vector2(0, -7)
+texture = ExtResource("2_nhysb")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=960717804]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=56008192]
+position = Vector2(0, -7)
+shape = SubResource("CircleShape2D_28gy5")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1719561602]
+position = Vector2(0, -7)
+shape = SubResource("CircleShape2D_reshh")
+debug_color = Color(0.82928973, 0.3947661, 9.62615e-07, 0.41960785)
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]

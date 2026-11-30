@@ -1,0 +1,115 @@
+[gd_scene format=3 uid="uid://b2svd6s1idlie"]
+
+[ext_resource type="PackedScene" uid="uid://bwrk3uffdf2of" path="res://scenes/characters/npc/npc.tscn" id="1_lv4qp"]
+[ext_resource type="Script" uid="uid://dwr7qnxwveou4" path="res://scenes/characters/npc/mysterious_man.gd" id="2_h581g"]
+[ext_resource type="Texture2D" uid="uid://3im6huqcsjjl" path="res://assets/game/Spritesheets/mysterious_man.png" id="3_brysf"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h581g"]
+atlas = ExtResource("3_brysf")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rpf0d"]
+atlas = ExtResource("3_brysf")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uws37"]
+atlas = ExtResource("3_brysf")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cct5a"]
+atlas = ExtResource("3_brysf")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lfgdy"]
+atlas = ExtResource("3_brysf")
+region = Rect2(0, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3v4oy"]
+atlas = ExtResource("3_brysf")
+region = Rect2(64, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uq1fc"]
+atlas = ExtResource("3_brysf")
+region = Rect2(128, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ik3hg"]
+atlas = ExtResource("3_brysf")
+region = Rect2(192, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pcqes"]
+atlas = ExtResource("3_brysf")
+region = Rect2(0, 128, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xunks"]
+atlas = ExtResource("3_brysf")
+region = Rect2(64, 128, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_evp50"]
+atlas = ExtResource("3_brysf")
+region = Rect2(128, 128, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_h581g"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_h581g")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rpf0d")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uws37")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cct5a")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lfgdy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3v4oy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uq1fc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ik3hg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pcqes")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xunks")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_evp50")
+}],
+"loop": true,
+"name": &"npc_front",
+"speed": 2.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rpf0d"]
+size = Vector2(29, 42)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_uws37"]
+size = Vector2(55, 62)
+
+[node name="MysteriousMan" unique_id=1207392016 instance=ExtResource("1_lv4qp")]
+collision_mask = 3
+script = ExtResource("2_h581g")
+
+[node name="AnimatedSprite2D" parent="." index="0" unique_id=827042849]
+position = Vector2(10.250002, -26.527252)
+scale = Vector2(1.7109375, 1.7335236)
+sprite_frames = SubResource("SpriteFrames_h581g")
+frame_progress = 0.22620192
+
+[node name="CollisionShape2D" parent="." index="1" unique_id=116408066]
+light_mask = 3
+position = Vector2(11, -38)
+shape = SubResource("RectangleShape2D_rpf0d")
+
+[node name="CollisionShape2D" parent="Area2D" parent_id_path=PackedInt32Array(370404405) index="0" unique_id=825163162]
+position = Vector2(10, -21)
+shape = SubResource("RectangleShape2D_uws37")

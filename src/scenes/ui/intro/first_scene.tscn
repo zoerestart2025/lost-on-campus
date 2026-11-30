@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://c64dx5fj8un2q"]
+
+[ext_resource type="Script" uid="uid://chp8yeyn8vod0" path="res://scenes/ui/intro/SlideshowManager.gd" id="1_lx2b8"]
+
+[node name="FirstScene" type="Control" unique_id=1767369006 groups=["opening"]]
+layout_mode = 3
+anchors_preset = 0
+offset_left = -1.0
+offset_top = 2.0
+offset_right = -1.0
+offset_bottom = 2.0
+script = ExtResource("1_lx2b8")
+next_scene = "uid://dmimnxqrql1c7"

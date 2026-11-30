@@ -1,0 +1,115 @@
+[gd_scene format=3 uid="uid://g0lpbwvarwih"]
+
+[ext_resource type="PackedScene" uid="uid://bwrk3uffdf2of" path="res://scenes/characters/npc/npc.tscn" id="1_a0dch"]
+[ext_resource type="Script" uid="uid://boaqkk0vr18px" path="res://scenes/characters/npc/npc_landlord.gd" id="2_xgbka"]
+[ext_resource type="Texture2D" uid="uid://devcy2lrkdjvb" path="res://assets/game/Spritesheets/basic_character_sprites.png" id="3_5dt8r"]
+[ext_resource type="Texture2D" uid="uid://c0mujlj3kh7nf" path="res://assets/game/Spritesheets/idle_landlord.png" id="4_5dt8r"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uvadq"]
+atlas = ExtResource("3_5dt8r")
+region = Rect2(0, 48, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qj1q0"]
+atlas = ExtResource("3_5dt8r")
+region = Rect2(48, 48, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bmvrd"]
+atlas = ExtResource("4_5dt8r")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_n7hxo"]
+atlas = ExtResource("4_5dt8r")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v3y0g"]
+atlas = ExtResource("4_5dt8r")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1gapg"]
+atlas = ExtResource("4_5dt8r")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wgpe1"]
+atlas = ExtResource("3_5dt8r")
+region = Rect2(0, 96, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gag0q"]
+atlas = ExtResource("3_5dt8r")
+region = Rect2(48, 96, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sf5dd"]
+atlas = ExtResource("3_5dt8r")
+region = Rect2(0, 144, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cx3e3"]
+atlas = ExtResource("3_5dt8r")
+region = Rect2(48, 144, 48, 48)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_v3y0g"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uvadq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qj1q0")
+}],
+"loop": true,
+"name": &"npc_back",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bmvrd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_n7hxo")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_v3y0g")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1gapg")
+}],
+"loop": true,
+"name": &"npc_front",
+"speed": 4.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wgpe1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gag0q")
+}],
+"loop": true,
+"name": &"npc_left",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sf5dd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cx3e3")
+}],
+"loop": true,
+"name": &"npc_right",
+"speed": 1.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_5dt8r"]
+radius = 14.035668
+
+[node name="Landlord" unique_id=1207392016 instance=ExtResource("1_a0dch")]
+script = ExtResource("2_xgbka")
+
+[node name="AnimatedSprite2D" parent="." index="0" unique_id=827042849]
+position = Vector2(-0.9999999, -9.187502)
+scale = Vector2(1.5725911, 1.2753905)
+sprite_frames = SubResource("SpriteFrames_v3y0g")
+frame_progress = 0.17753783
+
+[node name="CollisionShape2D" parent="." index="1" unique_id=116408066]
+position = Vector2(0, -7)
+shape = SubResource("CircleShape2D_5dt8r")

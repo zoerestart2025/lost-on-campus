@@ -1,0 +1,85 @@
+[gd_scene format=3 uid="uid://c7mbkk1w2cm6o"]
+
+[ext_resource type="PackedScene" uid="uid://bwrk3uffdf2of" path="res://scenes/characters/npc/npc.tscn" id="1_l3j7j"]
+[ext_resource type="Texture2D" uid="uid://devcy2lrkdjvb" path="res://assets/game/Characters/basic_character_sprites.png" id="3_sixlf"]
+[ext_resource type="Texture2D" uid="uid://bbise0tndvsii" path="res://assets/game/game/prof (1).png" id="4_0egjk"]
+
+[sub_resource type="GDScript" id="GDScript_jaeax"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uvadq"]
+atlas = ExtResource("3_sixlf")
+region = Rect2(0, 48, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qj1q0"]
+atlas = ExtResource("3_sixlf")
+region = Rect2(48, 48, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6chvr"]
+atlas = ExtResource("4_0egjk")
+region = Rect2(0, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wgpe1"]
+atlas = ExtResource("3_sixlf")
+region = Rect2(0, 96, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gag0q"]
+atlas = ExtResource("3_sixlf")
+region = Rect2(48, 96, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sf5dd"]
+atlas = ExtResource("3_sixlf")
+region = Rect2(0, 144, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cx3e3"]
+atlas = ExtResource("3_sixlf")
+region = Rect2(48, 144, 48, 48)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_g7pdx"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uvadq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qj1q0")
+}],
+"loop": true,
+"name": &"npc_back",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6chvr")
+}],
+"loop": true,
+"name": &"npc_front",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wgpe1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gag0q")
+}],
+"loop": true,
+"name": &"npc_left",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sf5dd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cx3e3")
+}],
+"loop": true,
+"name": &"npc_right",
+"speed": 1.0
+}]
+
+[node name="Npc4" unique_id=1207392016 instance=ExtResource("1_l3j7j")]
+script = SubResource("GDScript_jaeax")
+
+[node name="AnimatedSprite2D" parent="." index="0" unique_id=827042849]
+sprite_frames = SubResource("SpriteFrames_g7pdx")

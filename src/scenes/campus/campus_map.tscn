@@ -1,0 +1,572 @@
+[gd_scene format=3 uid="uid://bw54j4od686tr"]
+
+[ext_resource type="Texture2D" uid="uid://cxjm04e5t5nmc" path="res://assets/game/Campus/campus-map.png" id="1_4yq54"]
+[ext_resource type="Script" uid="uid://ccux6gv7l1bxw" path="res://scenes/campus/campus_map.gd" id="1_p3xqm"]
+[ext_resource type="Texture2D" uid="uid://cirl38b1q74dt" path="res://assets/game/Campus/map-roof.png" id="2_rfcd6"]
+[ext_resource type="PackedScene" uid="uid://bktnahmqkl7k" path="res://scenes/components/tree.tscn" id="3_46v1j"]
+[ext_resource type="PackedScene" uid="uid://dylssfvkpoem0" path="res://scenes/buildings/entrance/portal.tscn" id="4_p3xqm"]
+[ext_resource type="PackedScene" uid="uid://dg10n2sxc4u7w" path="res://scenes/buildings/entrance/entrance.tscn" id="5_rfcd6"]
+[ext_resource type="PackedScene" uid="uid://n2a644ri6d7b" path="res://scenes/components/paintBucket.tscn" id="6_5ww7o"]
+[ext_resource type="PackedScene" uid="uid://bahv4bihnwdkc" path="res://scenes/characters/npc/diego.tscn" id="6_46v1j"]
+[ext_resource type="PackedScene" uid="uid://eryr7mhq2520" path="res://scenes/components/spatula.tscn" id="6_kpatu"]
+[ext_resource type="PackedScene" uid="uid://g0lpbwvarwih" path="res://scenes/characters/npc/landlord.tscn" id="7_0jdo5"]
+[ext_resource type="PackedScene" uid="uid://bkbsafor3ch2e" path="res://scenes/components/four_leaf_clover.tscn" id="7_01q4r"]
+[ext_resource type="PackedScene" uid="uid://bb0mc83qfsu3c" path="res://scenes/characters/birds/bird_spawner.tscn" id="10_3ajij"]
+[ext_resource type="PackedScene" uid="uid://by2dkdbbnkb35" path="res://scenes/characters/npc/helpful_harriet.tscn" id="11_owby8"]
+[ext_resource type="Script" uid="uid://dtpvbo77haqj4" path="res://scenes/campus/inventory_hint.gd" id="11_vh1f6"]
+[ext_resource type="PackedScene" uid="uid://w8qin6ud5wff" path="res://scenes/characters/npc/bug_lover.tscn" id="13_5ww7o"]
+[ext_resource type="PackedScene" uid="uid://byu1qlpchdwuq" path="res://scenes/characters/npc/helpful_harry.tscn" id="13_ok1v0"]
+[ext_resource type="PackedScene" uid="uid://b2svd6s1idlie" path="res://scenes/characters/npc/mysterious_man.tscn" id="15_ik46a"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_v4awy"]
+size = Vector2(178, 326)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_c68wg"]
+size = Vector2(183, 183)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4yq54"]
+size = Vector2(281, 41)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rfcd6"]
+size = Vector2(839, 40)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_46v1j"]
+size = Vector2(66, 791)
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_4yq54"]
+normal = Vector2(1, 0)
+distance = -45.928696
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_rfcd6"]
+normal = Vector2(0, 1)
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_c68wg"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_46v1j"]
+normal = Vector2(-1, 0)
+
+[sub_resource type="FontVariation" id="FontVariation_kpatu"]
+spacing_glyph = 1
+
+[sub_resource type="Animation" id="Animation_owby8"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("%Hint:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_ok1v0"]
+resource_name = "pulse"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("%Hint:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0.3137255), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_5ww7o"]
+_data = {
+&"RESET": SubResource("Animation_owby8"),
+&"pulse": SubResource("Animation_ok1v0")
+}
+
+[node name="CampusMap" type="Node2D" unique_id=1765159348 groups=["outside"]]
+script = ExtResource("1_p3xqm")
+
+[node name="Trees" type="Node2D" parent="." unique_id=1002716257]
+position = Vector2(800, 544)
+metadata/_edit_lock_ = true
+
+[node name="Tree1" parent="Trees" unique_id=843215589 instance=ExtResource("3_46v1j")]
+position = Vector2(-515, 499)
+metadata/_edit_lock_ = true
+
+[node name="Tree2" parent="Trees" unique_id=277210777 instance=ExtResource("3_46v1j")]
+position = Vector2(-87, 212)
+tree_color = "Yellow"
+metadata/_edit_lock_ = true
+
+[node name="Tree3" parent="Trees" unique_id=1873487134 instance=ExtResource("3_46v1j")]
+position = Vector2(-791, 437)
+metadata/_edit_lock_ = true
+
+[node name="Tree4" parent="Trees" unique_id=1293625161 instance=ExtResource("3_46v1j")]
+position = Vector2(-774, -46)
+tree_color = "Yellow"
+metadata/_edit_lock_ = true
+
+[node name="Tree5" parent="Trees" unique_id=141202759 instance=ExtResource("3_46v1j")]
+position = Vector2(-362, 534)
+metadata/_edit_lock_ = true
+
+[node name="Tree6" parent="Trees" unique_id=736799023 instance=ExtResource("3_46v1j")]
+position = Vector2(-477, 539)
+tree_color = "Yellow"
+metadata/_edit_lock_ = true
+
+[node name="Tree7" parent="Trees" unique_id=1798954145 instance=ExtResource("3_46v1j")]
+position = Vector2(-803, -11)
+metadata/_edit_lock_ = true
+
+[node name="Tree8" parent="Trees" unique_id=1573194988 instance=ExtResource("3_46v1j")]
+position = Vector2(603, 528)
+tree_color = "Yellow"
+metadata/_edit_lock_ = true
+
+[node name="Tree9" parent="Trees" unique_id=911864314 instance=ExtResource("3_46v1j")]
+position = Vector2(655, 541)
+metadata/_edit_lock_ = true
+
+[node name="Tree10" parent="Trees" unique_id=840658643 instance=ExtResource("3_46v1j")]
+position = Vector2(776.0001, 452.00006)
+metadata/_edit_lock_ = true
+
+[node name="Tree11" parent="Trees" unique_id=1315852395 instance=ExtResource("3_46v1j")]
+position = Vector2(803, 499)
+metadata/_edit_lock_ = true
+
+[node name="Tree12" parent="Trees" unique_id=869716925 instance=ExtResource("3_46v1j")]
+position = Vector2(751, 560)
+tree_color = "Red"
+metadata/_edit_lock_ = true
+
+[node name="Tree13" parent="Trees" unique_id=1180175353 instance=ExtResource("3_46v1j")]
+position = Vector2(705, -535)
+metadata/_edit_lock_ = true
+
+[node name="Tree14" parent="Trees" unique_id=994828191 instance=ExtResource("3_46v1j")]
+position = Vector2(615, -529)
+metadata/_edit_lock_ = true
+
+[node name="Tree15" parent="Trees" unique_id=1825599819 instance=ExtResource("3_46v1j")]
+position = Vector2(761, -514.00006)
+metadata/_edit_lock_ = true
+
+[node name="Tree16" parent="Trees" unique_id=1649566044 instance=ExtResource("3_46v1j")]
+position = Vector2(537, -533.00006)
+tree_color = "Yellow"
+metadata/_edit_lock_ = true
+
+[node name="Tree17" parent="Trees" unique_id=140570447 instance=ExtResource("3_46v1j")]
+position = Vector2(785, -475)
+metadata/_edit_lock_ = true
+
+[node name="Tree18" parent="Trees" unique_id=2106669501 instance=ExtResource("3_46v1j")]
+position = Vector2(488, -523.00006)
+metadata/_edit_lock_ = true
+
+[node name="Tree19" parent="Trees" unique_id=2123289546 instance=ExtResource("3_46v1j")]
+position = Vector2(355, -536)
+metadata/_edit_lock_ = true
+
+[node name="Tree20" parent="Trees" unique_id=1693325738 instance=ExtResource("3_46v1j")]
+position = Vector2(233, -535.00006)
+tree_color = "Yellow"
+metadata/_edit_lock_ = true
+
+[node name="Tree21" parent="Trees" unique_id=907861606 instance=ExtResource("3_46v1j")]
+position = Vector2(163, -539.00006)
+metadata/_edit_lock_ = true
+
+[node name="Tree22" parent="Trees" unique_id=1365051941 instance=ExtResource("3_46v1j")]
+position = Vector2(-194, -529.00006)
+metadata/_edit_lock_ = true
+
+[node name="Tree23" parent="Trees" unique_id=2110611353 instance=ExtResource("3_46v1j")]
+position = Vector2(-35, -537.00006)
+metadata/_edit_lock_ = true
+
+[node name="Tree24" parent="Trees" unique_id=512735605 instance=ExtResource("3_46v1j")]
+position = Vector2(-130, -537)
+tree_color = "Red"
+metadata/_edit_lock_ = true
+
+[node name="Tree25" parent="Trees" unique_id=1328225313 instance=ExtResource("3_46v1j")]
+position = Vector2(-788.00006, -520)
+metadata/_edit_lock_ = true
+
+[node name="Tree26" parent="Trees" unique_id=850124943 instance=ExtResource("3_46v1j")]
+position = Vector2(-29, 237)
+metadata/_edit_lock_ = true
+
+[node name="Tree27" parent="Trees" unique_id=1552631430 instance=ExtResource("3_46v1j")]
+position = Vector2(44, 236)
+metadata/_edit_lock_ = true
+
+[node name="Tree28" parent="Trees" unique_id=905798536 instance=ExtResource("3_46v1j")]
+position = Vector2(116, 237)
+tree_color = "Yellow"
+metadata/_edit_lock_ = true
+
+[node name="Tree29" parent="Trees" unique_id=1869464937 instance=ExtResource("3_46v1j")]
+position = Vector2(194, 230)
+metadata/_edit_lock_ = true
+
+[node name="Tree30" parent="Trees" unique_id=184379392 instance=ExtResource("3_46v1j")]
+position = Vector2(-133, 341)
+tree_color = "Red"
+metadata/_edit_lock_ = true
+
+[node name="Tree31" parent="Trees" unique_id=1785660534 instance=ExtResource("3_46v1j")]
+position = Vector2(-49, 348)
+metadata/_edit_lock_ = true
+
+[node name="Tree32" parent="Trees" unique_id=1482624594 instance=ExtResource("3_46v1j")]
+position = Vector2(26, 344)
+tree_color = "Yellow"
+metadata/_edit_lock_ = true
+
+[node name="Tree33" parent="Trees" unique_id=57204924 instance=ExtResource("3_46v1j")]
+position = Vector2(107, 343)
+metadata/_edit_lock_ = true
+
+[node name="Tree34" parent="Trees" unique_id=1534330822 instance=ExtResource("3_46v1j")]
+position = Vector2(180, 347)
+metadata/_edit_lock_ = true
+
+[node name="Tree35" parent="Trees" unique_id=2047104771 instance=ExtResource("3_46v1j")]
+position = Vector2(256, 345)
+metadata/_edit_lock_ = true
+
+[node name="Tree36" parent="Trees" unique_id=1201742625 instance=ExtResource("3_46v1j")]
+position = Vector2(197, 25)
+tree_color = "Red"
+metadata/_edit_lock_ = true
+
+[node name="Tree37" parent="Trees" unique_id=1074703457 instance=ExtResource("3_46v1j")]
+position = Vector2(210, 85)
+metadata/_edit_lock_ = true
+
+[node name="Tree38" parent="Trees" unique_id=625324553 instance=ExtResource("3_46v1j")]
+position = Vector2(188, 147)
+metadata/_edit_lock_ = true
+
+[node name="Tree39" parent="Trees" unique_id=1600686475 instance=ExtResource("3_46v1j")]
+position = Vector2(263, -181)
+metadata/_edit_lock_ = true
+
+[node name="Tree40" parent="Trees" unique_id=1998581236 instance=ExtResource("3_46v1j")]
+position = Vector2(268, -90)
+tree_color = "Yellow"
+metadata/_edit_lock_ = true
+
+[node name="Tree41" parent="Trees" unique_id=1771421419 instance=ExtResource("3_46v1j")]
+position = Vector2(-86, 99)
+metadata/_edit_lock_ = true
+
+[node name="Tree42" parent="Trees" unique_id=1354636505 instance=ExtResource("3_46v1j")]
+position = Vector2(66, -315)
+metadata/_edit_lock_ = true
+
+[node name="Tree43" parent="Trees" unique_id=720005981 instance=ExtResource("3_46v1j")]
+position = Vector2(-191, -312)
+metadata/_edit_lock_ = true
+
+[node name="Tree44" parent="Trees" unique_id=1978048844 instance=ExtResource("3_46v1j")]
+position = Vector2(255, -397)
+tree_color = "Yellow"
+metadata/_edit_lock_ = true
+
+[node name="Tree45" parent="Trees" unique_id=1892284671 instance=ExtResource("3_46v1j")]
+position = Vector2(-79, -182)
+metadata/_edit_lock_ = true
+
+[node name="Tree46" parent="Trees" unique_id=811506625 instance=ExtResource("3_46v1j")]
+position = Vector2(-75, -103)
+tree_color = "Yellow"
+metadata/_edit_lock_ = true
+
+[node name="Tree47" parent="Trees" unique_id=66953986 instance=ExtResource("3_46v1j")]
+position = Vector2(-86, -30)
+metadata/_edit_lock_ = true
+
+[node name="Tree48" parent="Trees" unique_id=1844303015 instance=ExtResource("3_46v1j")]
+position = Vector2(-188, -62)
+tree_color = "Red"
+metadata/_edit_lock_ = true
+
+[node name="Tree49" parent="Trees" unique_id=367174758 instance=ExtResource("3_46v1j")]
+position = Vector2(-375, 13)
+metadata/_edit_lock_ = true
+
+[node name="Tree50" parent="Trees" unique_id=179377714 instance=ExtResource("3_46v1j")]
+position = Vector2(-381, -224)
+metadata/_edit_lock_ = true
+
+[node name="Tree51" parent="Trees" unique_id=1933927733 instance=ExtResource("3_46v1j")]
+position = Vector2(-363, -452)
+metadata/_edit_lock_ = true
+
+[node name="Tree52" parent="Trees" unique_id=1468552034 instance=ExtResource("3_46v1j")]
+position = Vector2(-478, 155)
+tree_color = "Yellow"
+metadata/_edit_lock_ = true
+
+[node name="Tree53" parent="Trees" unique_id=986605830 instance=ExtResource("3_46v1j")]
+position = Vector2(-97, 438)
+metadata/_edit_lock_ = true
+
+[node name="Tree54" parent="Trees" unique_id=1977384614 instance=ExtResource("3_46v1j")]
+position = Vector2(-12, 441)
+metadata/_edit_lock_ = true
+
+[node name="Tree55" parent="Trees" unique_id=791196232 instance=ExtResource("3_46v1j")]
+position = Vector2(225, 435)
+metadata/_edit_lock_ = true
+
+[node name="Tree56" parent="Trees" unique_id=1543862308 instance=ExtResource("3_46v1j")]
+position = Vector2(124, 441)
+tree_color = "Yellow"
+metadata/_edit_lock_ = true
+
+[node name="Tree57" parent="Trees" unique_id=1593757644 instance=ExtResource("3_46v1j")]
+position = Vector2(-216, 349)
+metadata/_edit_lock_ = true
+
+[node name="Tree58" parent="Trees" unique_id=1373330148 instance=ExtResource("3_46v1j")]
+position = Vector2(-302, 436)
+tree_color = "Red"
+metadata/_edit_lock_ = true
+
+[node name="Tree59" parent="Trees" unique_id=277984651 instance=ExtResource("3_46v1j")]
+position = Vector2(662, 15)
+metadata/_edit_lock_ = true
+
+[node name="Tree60" parent="Trees" unique_id=2134812419 instance=ExtResource("3_46v1j")]
+position = Vector2(91, -213)
+tree_color = "Red"
+metadata/_edit_lock_ = true
+
+[node name="Tree61" parent="Trees" unique_id=404456525 instance=ExtResource("3_46v1j")]
+position = Vector2(162, -194)
+metadata/_edit_lock_ = true
+
+[node name="Tree62" parent="Trees" unique_id=1644494268 instance=ExtResource("3_46v1j")]
+position = Vector2(-179, 124)
+metadata/_edit_lock_ = true
+
+[node name="Tree63" parent="Trees" unique_id=1639138137 instance=ExtResource("3_46v1j")]
+position = Vector2(-84, -302)
+metadata/_edit_lock_ = true
+
+[node name="Markers" type="Node2D" parent="." unique_id=245220009]
+metadata/_edit_lock_ = true
+
+[node name="OutsideMensa" type="Marker2D" parent="Markers" unique_id=1945822094]
+position = Vector2(1293, 908)
+metadata/_edit_lock_ = true
+
+[node name="OutsideDorm" type="Marker2D" parent="Markers" unique_id=1240700935]
+position = Vector2(194, 482)
+
+[node name="SpawnPoint" type="Marker2D" parent="Markers" unique_id=1562969536]
+position = Vector2(1503, 1008)
+
+[node name="Entrances" type="Node2D" parent="." unique_id=2137885313]
+position = Vector2(0, 1)
+metadata/_edit_lock_ = true
+
+[node name="EntranceMensa" parent="Entrances" unique_id=1770053568 instance=ExtResource("5_rfcd6")]
+z_index = 1
+position = Vector2(1292, 851)
+target_scene_path = "uid://bu1g6nu4t4xrl"
+spawn_point_name = "InsideMensa"
+required_item_name = "Campus Card"
+required_item_id = "diego_campus_card"
+metadata/_edit_lock_ = true
+
+[node name="EntranceDorm" parent="Entrances" unique_id=1860321658 instance=ExtResource("5_rfcd6")]
+z_index = 1
+position = Vector2(193, 406)
+target_scene_path = "uid://bd6s87y8uqlue"
+spawn_point_name = "InsideDorm"
+required_item_name = "Dorm Key"
+required_item_id = "dorm_key"
+metadata/_edit_lock_ = true
+
+[node name="Portal" parent="Entrances" unique_id=1566865270 instance=ExtResource("4_p3xqm")]
+visible = false
+position = Vector2(1488, 71)
+target_scene_path = "uid://db8stmlqi8k2n"
+required_item_id = "game_completed"
+entered_flag = "portal_entered"
+
+[node name="Objects" type="Node2D" parent="." unique_id=1071914511]
+
+[node name="Spatula" parent="Objects" unique_id=688881290 instance=ExtResource("6_kpatu")]
+position = Vector2(1254, 511)
+
+[node name="PaintBucket2" parent="Objects" unique_id=1895478326 instance=ExtResource("6_5ww7o")]
+z_index = 1
+position = Vector2(833, 23)
+collectable_decription = "Hmmm, is that really paint in the bucket?"
+
+[node name="Clover" parent="Objects" unique_id=1656820422 instance=ExtResource("7_01q4r")]
+visibility_layer = 3
+z_index = 1
+position = Vector2(976, 992)
+collectable_name = "Four Leaf Clover"
+collectable_id = "clover"
+collectable_decription = "Are you feeling lucky yet?"
+collectable_icon = "uid://cym6owkliw2s"
+collectable_sfx = "legend"
+
+[node name="CampusDesign" type="Node2D" parent="." unique_id=1764100082]
+metadata/_edit_lock_ = true
+
+[node name="CampusMap" type="Sprite2D" parent="CampusDesign" unique_id=1813691157]
+position = Vector2(800, 544)
+texture = ExtResource("1_4yq54")
+metadata/_edit_lock_ = true
+
+[node name="MapRoof" type="Sprite2D" parent="CampusDesign" unique_id=1375373135]
+z_index = 10
+position = Vector2(800, 544)
+texture = ExtResource("2_rfcd6")
+metadata/_edit_lock_ = true
+
+[node name="MapCollision" type="Node2D" parent="." unique_id=1271343210]
+metadata/_edit_lock_ = true
+
+[node name="StaticBody2D" type="StaticBody2D" parent="MapCollision" unique_id=1866484881]
+position = Vector2(800, 544)
+metadata/_edit_lock_ = true
+
+[node name="Dorm" type="CollisionPolygon2D" parent="MapCollision/StaticBody2D" unique_id=1292411104]
+position = Vector2(-604, -178)
+polygon = PackedVector2Array(-20, 52, -117, 52, -117, -286, 114, -286, 114, 52, 14, 52, 14, 30, -20, 30)
+metadata/_edit_lock_ = true
+
+[node name="MainOrangeBuilding" type="CollisionPolygon2D" parent="MapCollision/StaticBody2D" unique_id=1987287886]
+position = Vector2(-166, -449)
+polygon = PackedVector2Array(-151, -33, 374, -34, 375, 125, 322, 125, 322, 130, 284, 130, 284, 125, 278, 125, 278, 120, 169, 120, 169, 125, 50, 125, 50, 120, -58, 120, -58, 125, -62, 125, -62, 130, -100, 130, -100, 125, -152, 125)
+metadata/_edit_lock_ = true
+
+[node name="VolleyballNet" type="CollisionPolygon2D" parent="MapCollision/StaticBody2D" unique_id=682414409]
+polygon = PackedVector2Array(-300, -232, -293, -232, -287, -218, -287, -208, -281, -181, -274, -153, -268, -152, -268, -118, -276, -118, -279, -131, -291, -164, -294, -176, -296, -187, -296, -199, -300, -199)
+metadata/_edit_lock_ = true
+
+[node name="LeftBrownRoofBuilding" type="CollisionShape2D" parent="MapCollision/StaticBody2D" unique_id=331793764]
+position = Vector2(-607, 176)
+shape = SubResource("RectangleShape2D_v4awy")
+metadata/_edit_lock_ = true
+
+[node name="BeigeRoofBuilding" type="CollisionShape2D" parent="MapCollision/StaticBody2D" unique_id=140687874]
+position = Vector2(-287.5, 199.5)
+shape = SubResource("RectangleShape2D_c68wg")
+metadata/_edit_lock_ = true
+
+[node name="RedBorder1" type="CollisionShape2D" parent="MapCollision/StaticBody2D" unique_id=1905828637]
+position = Vector2(-659.5, 524.5)
+shape = SubResource("RectangleShape2D_4yq54")
+metadata/_edit_lock_ = true
+
+[node name="RedBorder2" type="CollisionShape2D" parent="MapCollision/StaticBody2D" unique_id=333370689]
+position = Vector2(92.5, 525)
+shape = SubResource("RectangleShape2D_rfcd6")
+metadata/_edit_lock_ = true
+
+[node name="RedBorder3" type="CollisionShape2D" parent="MapCollision/StaticBody2D" unique_id=923875413]
+position = Vector2(764, -60.5)
+shape = SubResource("RectangleShape2D_46v1j")
+metadata/_edit_lock_ = true
+
+[node name="BlueRoofBuilding" type="CollisionPolygon2D" parent="MapCollision/StaticBody2D" unique_id=659463022]
+position = Vector2(470.5, -104.5)
+polygon = PackedVector2Array(99.5, 2.5, 12.5, 2.5, 12.5, 11.5, 1.5, 11.5, -53.5, 2.5, -99.5, 2.5, -99.5, -314.5, 99.5, -317.5)
+metadata/_edit_lock_ = true
+
+[node name="Mensa" type="CollisionPolygon2D" parent="MapCollision/StaticBody2D" unique_id=93097467]
+polygon = PackedVector2Array(634, 319, 515, 319, 515, 301, 468, 301, 468, 319, 457, 319, 458, 324, 448, 324, 396, 322, 342, 325, 342, 278, 347, 274, 348, -11, 444, -6, 634, -6, 634, 240)
+metadata/_edit_lock_ = true
+
+[node name="WorldBorderLeft" type="CollisionShape2D" parent="MapCollision/StaticBody2D" unique_id=415811571]
+position = Vector2(-754, -524)
+shape = SubResource("WorldBoundaryShape2D_4yq54")
+metadata/_edit_lock_ = true
+
+[node name="WorldBorderTop" type="CollisionShape2D" parent="MapCollision/StaticBody2D" unique_id=1113631014]
+position = Vector2(-714, -520)
+shape = SubResource("WorldBoundaryShape2D_rfcd6")
+metadata/_edit_lock_ = true
+
+[node name="WorldBorderBottom" type="CollisionShape2D" parent="MapCollision/StaticBody2D" unique_id=849221500]
+position = Vector2(768, 535)
+shape = SubResource("WorldBoundaryShape2D_c68wg")
+metadata/_edit_lock_ = true
+
+[node name="WorldBorderRight" type="CollisionShape2D" parent="MapCollision/StaticBody2D" unique_id=1868108801]
+position = Vector2(800, 486)
+shape = SubResource("WorldBoundaryShape2D_46v1j")
+metadata/_edit_lock_ = true
+
+[node name="Characters" type="Node2D" parent="." unique_id=1082966247]
+
+[node name="Diego" parent="Characters" unique_id=703420822 instance=ExtResource("6_46v1j")]
+z_index = 1
+position = Vector2(1180, 883)
+metadata/_edit_lock_ = true
+
+[node name="Landlord" parent="Characters" unique_id=1741292618 instance=ExtResource("7_0jdo5")]
+position = Vector2(245, 432)
+metadata/_edit_lock_ = true
+
+[node name="HelpfulHarriet" parent="Characters" unique_id=1207392016 instance=ExtResource("11_owby8")]
+position = Vector2(1383.0001, 426.00003)
+scale = Vector2(0.455, 0.455)
+
+[node name="HelpfulHarry" parent="Characters" unique_id=996430864 instance=ExtResource("13_ok1v0")]
+position = Vector2(639, 787)
+scale = Vector2(0.9, 0.9)
+
+[node name="BugLover" parent="Characters" unique_id=1689845668 instance=ExtResource("13_5ww7o")]
+position = Vector2(798, 409)
+scale = Vector2(0.9, 0.9)
+
+[node name="MysteriousMan" parent="Characters" unique_id=636049577 instance=ExtResource("15_ik46a")]
+position = Vector2(135, 978)
+
+[node name="BirdSpawner" parent="Characters" unique_id=640184419 instance=ExtResource("10_3ajij")]
+position = Vector2(842, 445)
+min_wait = 5.0
+max_wait = 10.0
+metadata/_edit_lock_ = true
+
+[node name="InventoryHint" type="CanvasLayer" parent="." unique_id=2076916454]
+script = ExtResource("11_vh1f6")
+
+[node name="Hint" type="Label" parent="InventoryHint" unique_id=658511816]
+unique_name_in_owner = true
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -98.5
+offset_top = -39.0
+offset_right = 98.5
+offset_bottom = -16.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/outline_size = 5
+theme_override_fonts/font = SubResource("FontVariation_kpatu")
+theme_override_font_sizes/font_size = 20
+text = "Press E to open Inventory"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="InventoryHint" unique_id=2074083374]
+libraries/ = SubResource("AnimationLibrary_5ww7o")

@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://c71qbywgyrobm"]
+
+[ext_resource type="PackedScene" uid="uid://bu1g6nu4t4xrl" path="res://scenes/campus/mensa.tscn" id="1_nklcd"]
+
+[node name="Mensa" type="Node2D" unique_id=1549740370 groups=["inside"]]
+
+[node name="Mensa" parent="." unique_id=187717965 instance=ExtResource("1_nklcd")]
+metadata/_edit_lock_ = true

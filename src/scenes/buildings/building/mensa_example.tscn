@@ -1,0 +1,71 @@
+[gd_scene format=3 uid="uid://foj0m0sksbvk"]
+
+[ext_resource type="Texture2D" uid="uid://btgv0o2oixkw2" path="res://assets/game/Campus/mensa_interior_pixel.svg" id="1_2gdv7"]
+[ext_resource type="PackedScene" uid="uid://dg10n2sxc4u7w" path="res://scenes/buildings/entrance/entrance.tscn" id="2_k1le4"]
+[ext_resource type="PackedScene" uid="uid://bwrk3uffdf2of" path="res://scenes/characters/npc/npc.tscn" id="3_1vv7k"]
+[ext_resource type="Script" uid="uid://btlfja31fi2vn" path="res://scenes/characters/npc/npcInside.gd" id="4_wvbmx"]
+[ext_resource type="Script" uid="uid://cjsk4g7nhxrd1" path="res://scenes/characters/npc/npc_diego.gd" id="5_7nv4u"]
+[ext_resource type="Script" uid="uid://dmaf7r6y0rsmk" path="res://scenes/characters/npc/npc_daniel.gd" id="6_7g75e"]
+[ext_resource type="Script" uid="uid://viplvohepde7" path="res://scenes/characters/npc/npc_professor_mensa.gd" id="7_ntnkb"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_2gdv7"]
+normal = Vector2(0, 1)
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_6fndt"]
+normal = Vector2(1, 0)
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_y2mvf"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_fixgt"]
+normal = Vector2(-1, 0)
+
+[node name="Menssa" type="Node2D" unique_id=2071892806]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1193103730]
+position = Vector2(810.00006, 557)
+scale = Vector2(1.2511628, 1.5273972)
+texture = ExtResource("1_2gdv7")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=18037024]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1690532537]
+position = Vector2(80, 120)
+shape = SubResource("WorldBoundaryShape2D_2gdv7")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="StaticBody2D" unique_id=1636126176]
+position = Vector2(80, 120)
+shape = SubResource("WorldBoundaryShape2D_6fndt")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="StaticBody2D" unique_id=1169034435]
+position = Vector2(1528, 1024)
+shape = SubResource("WorldBoundaryShape2D_y2mvf")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="StaticBody2D" unique_id=696514959]
+position = Vector2(1528, 1024)
+shape = SubResource("WorldBoundaryShape2D_fixgt")
+
+[node name="Entrance" parent="." unique_id=1770053568 instance=ExtResource("2_k1le4")]
+position = Vector2(802, 1027)
+target_scene_path = "uid://bw54j4od686tr"
+spawn_point_name = "OutsideMensa"
+required_item_name = "Campus Card"
+required_item_id = "campus_card_0"
+
+[node name="InsideMensa" type="Marker2D" parent="." unique_id=1496772907]
+position = Vector2(802, 996)
+
+[node name="Npc" parent="." unique_id=1207392016 instance=ExtResource("3_1vv7k")]
+position = Vector2(1457, 650)
+script = ExtResource("4_wvbmx")
+
+[node name="Diego" parent="." unique_id=2035237810 instance=ExtResource("3_1vv7k")]
+position = Vector2(1445, 398)
+script = ExtResource("5_7nv4u")
+
+[node name="Daniel" parent="." unique_id=1234143362 instance=ExtResource("3_1vv7k")]
+position = Vector2(641, 914)
+script = ExtResource("6_7g75e")
+
+[node name="Professor" parent="." unique_id=764596604 instance=ExtResource("3_1vv7k")]
+position = Vector2(400, 412)
+script = ExtResource("7_ntnkb")

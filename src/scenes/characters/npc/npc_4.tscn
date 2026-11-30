@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://bymckkv4sbofn"]
+
+[ext_resource type="PackedScene" uid="uid://bwrk3uffdf2of" path="res://scenes/characters/npc/npc.tscn" id="1_8qkdx"]
+[ext_resource type="Script" uid="uid://dp13uy3oudwwt" path="res://scenes/characters/npc/npc_4.gd" id="2_73a7v"]
+
+[node name="Npc4" unique_id=1207392016 instance=ExtResource("1_8qkdx")]
+script = ExtResource("2_73a7v")

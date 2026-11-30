@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://bkbsafor3ch2e"]
+
+[ext_resource type="Script" uid="uid://p8xx8p3xsbqg" path="res://scenes/components/collectable_component.gd" id="1_ogwx8"]
+[ext_resource type="Texture2D" uid="uid://cym6owkliw2s" path="res://assets/game/Objects/clover.png" id="2_ogwx8"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ec2vb"]
+size = Vector2(8.75, 6.25)
+
+[node name="Clover" type="Area2D" unique_id=1656820422]
+collision_layer = 32
+collision_mask = 2
+script = ExtResource("1_ogwx8")
+collectable_name = "Food Tray"
+collectable_decription = "A standard food tray. Countless schnitzels have rested here."
+collectable_icon = "uid://3nbug7lgnit5"
+collectable_sfx = "common"
+
+[node name="Clover" type="Sprite2D" parent="." unique_id=1398725655]
+position = Vector2(0, -7)
+texture = ExtResource("2_ogwx8")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1719561602]
+position = Vector2(0, -8)
+shape = SubResource("RectangleShape2D_ec2vb")
+debug_color = Color(0.82928973, 0.3947661, 9.62615e-07, 0.41960785)
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]

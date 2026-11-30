@@ -1,0 +1,56 @@
+[gd_scene format=4 uid="uid://du2xg6xekreyh"]
+
+[ext_resource type="TileSet" uid="uid://cfj4c6n2but6m" path="res://tilesets/house_tile_set.tres" id="1_yumfx"]
+[ext_resource type="PackedScene" uid="uid://bwrk3uffdf2of" path="res://scenes/characters/npc/npc.tscn" id="2_haou3"]
+[ext_resource type="PackedScene" uid="uid://dg10n2sxc4u7w" path="res://scenes/buildings/entrance/entrance.tscn" id="2_hl650"]
+[ext_resource type="Script" path="res://scenes/characters/npc/npc_landlord.gd" id="3_haou3"]
+[ext_resource type="PackedScene" uid="uid://bb04dknqsyp0u" path="res://scenes/characters/npc/npc_final.tscn" id="3_npfsj"]
+[ext_resource type="Script" path="res://scenes/characters/npc/npc_cowardly_senior.gd" id="4_q5a1l"]
+[ext_resource type="Script" path="res://scenes/characters/npc/npc_sdi_student.gd" id="5_erugp"]
+[ext_resource type="Script" path="res://scenes/characters/npc/npc_professor_dorm.gd" id="6_4x1ai"]
+
+[node name="InsideDorm" type="Node2D" unique_id=532936621 groups=["Inside"]]
+position = Vector2(325, 173)
+
+[node name="InsideBuildingTilemap" type="Node2D" parent="." unique_id=1459020728]
+
+[node name="Walls" type="TileMapLayer" parent="InsideBuildingTilemap" unique_id=2083668115]
+tile_map_data = PackedByteArray("AAD6/wMAAQAAAAEAAAD6/wIAAQAAAAEAAAD6/wEAAQAAAAEAAAD6/wAAAQAAAAEAAAD6//z/AQAAAAEAAAD6//3/AQAAAAEAAAD6//7/AQAAAAEAAAD6////AQAAAAEAAAAEAAMAAQACAAEAAAAEAAIAAQACAAEAAAAEAAEAAQACAAEAAAAEAAAAAQACAAEAAAAEAP//AQACAAEAAAAEAP7/AQACAAEAAAAEAP3/AQACAAEAAAAEAPz/AQACAAEAAAD7//v/AQABAAAAAAD8//v/AQABAAAAAAD9//v/AQABAAAAAAD+//v/AQABAAAAAAD///v/AQABAAAAAAAAAPv/AQABAAAAAAACAPv/AQABAAAAAAADAPv/AQABAAAAAAABAPv/AQABAAAAAAD7/wQAAQABAAIAAAD8/wQAAQABAAIAAAD9/wQAAQABAAIAAAABAAQAAQABAAIAAAACAAQAAQABAAIAAAADAAQAAQABAAIAAAD6/wQAAQAAAAIAAAAEAAQAAQACAAIAAAD6//v/AQAAAAAAAAAEAPv/AQACAAAAAAA=")
+tile_set = ExtResource("1_yumfx")
+
+[node name="Floor" type="TileMapLayer" parent="InsideBuildingTilemap" unique_id=1583786710]
+tile_map_data = PackedByteArray("AAD+//7/AQABAAEAAAD+////AQABAAEAAAD+/wAAAQABAAEAAAD+/wEAAQABAAEAAAD//wEAAQABAAEAAAAAAAEAAQABAAEAAAABAAEAAQABAAEAAAABAAAAAQABAAEAAAABAP//AQABAAEAAAABAP7/AQABAAEAAAABAP3/AQABAAEAAAAAAP7/AQABAAEAAAD///7/AQABAAEAAAD/////AQABAAEAAAD//wAAAQABAAEAAAAAAP//AQABAAEAAAAAAAAAAQABAAEAAAAAAP3/AQABAAEAAAD///3/AQABAAEAAAD+//3/AQABAAEAAAD9//3/AQABAAEAAAD9//7/AQABAAEAAAD9////AQABAAEAAAD9/wAAAQABAAEAAAD9/wEAAQABAAEAAAD9/wIAAQABAAEAAAD+/wIAAQABAAEAAAD//wIAAQABAAEAAAAAAAIAAQABAAEAAAABAAIAAQABAAEAAAACAAIAAQABAAEAAAACAAEAAQABAAEAAAACAAAAAQABAAEAAAACAP//AQABAAEAAAACAP7/AQABAAEAAAABAPz/AQABAAEAAAACAP3/AQABAAEAAAACAPz/AQABAAEAAAD7/wIAAQABAAEAAAD7/wMAAQABAAEAAAD8////AQABAAEAAAD8/wAAAQABAAEAAAD8/wEAAQABAAEAAAD8/wIAAQABAAEAAAD//wMAAQABAAEAAAAAAAMAAQABAAEAAAADAAIAAQABAAEAAAADAAEAAQABAAEAAAADAAAAAQABAAEAAAADAP//AQABAAEAAAADAP7/AQABAAEAAAADAP3/AQABAAEAAAADAPz/AQABAAEAAAAAAPz/AQABAAEAAAD///z/AQABAAEAAAD+//z/AQABAAEAAAD8/wMAAQABAAEAAAD9/wMAAQABAAEAAAD+/wMAAQABAAEAAAABAAMAAQABAAEAAAADAAMAAQABAAEAAAACAAMAAQABAAEAAAD9//z/AQABAAEAAAD8//z/AQABAAEAAAD7//z/AQABAAEAAAD7//3/AQABAAEAAAD8//3/AQABAAEAAAD8//7/AQABAAEAAAD7//7/AQABAAEAAAD7/wAAAQABAAEAAAD7////AQABAAEAAAD7/wEAAQABAAEAAAA=")
+tile_set = ExtResource("1_yumfx")
+
+[node name="funiture" type="TileMapLayer" parent="InsideBuildingTilemap" unique_id=1446513202]
+tile_map_data = PackedByteArray("AAD8/wIAAAABAAEAAAD8/wAAAAABAAEAAAD8//7/AAABAAEAAAA=")
+tile_set = ExtResource("1_yumfx")
+
+[node name="InsideDorm" type="Marker2D" parent="." unique_id=305064172]
+position = Vector2(-8, 59)
+
+[node name="Entrance" parent="." unique_id=1770053568 instance=ExtResource("2_hl650")]
+position = Vector2(-8, 73)
+target_scene_path = "uid://23wv14nimdt4"
+spawn_point_name = "OutsideDorm"
+required_item_name = "Campus Card"
+required_item_id = "campus_card_0"
+
+[node name="NpcFinal" parent="." unique_id=1207392016 instance=ExtResource("3_npfsj")]
+position = Vector2(-7, -48)
+
+[node name="Landlord" parent="." unique_id=1962172884 instance=ExtResource("2_haou3")]
+position = Vector2(25, 49)
+script = ExtResource("3_haou3")
+
+[node name="Sara" parent="." unique_id=83706011 instance=ExtResource("2_haou3")]
+position = Vector2(-32, 50)
+script = ExtResource("4_q5a1l")
+
+[node name="Leo" parent="." unique_id=23502346 instance=ExtResource("2_haou3")]
+position = Vector2(45, -9)
+script = ExtResource("5_erugp")
+
+[node name="ProfessorDorm" parent="." unique_id=78602027 instance=ExtResource("2_haou3")]
+position = Vector2(-54, -39)
+script = ExtResource("6_4x1ai")

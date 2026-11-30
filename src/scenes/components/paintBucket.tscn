@@ -1,0 +1,52 @@
+[gd_scene format=3 uid="uid://n2a644ri6d7b"]
+
+[ext_resource type="Script" uid="uid://p8xx8p3xsbqg" path="res://scenes/components/collectable_component.gd" id="1_6dku0"]
+[ext_resource type="Texture2D" uid="uid://b7h0wnafqpyna" path="res://assets/game/Objects/paint-bucket.png" id="2_6dku0"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lc1tt"]
+size = Vector2(24, 22)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_unk5a"]
+size = Vector2(47, 39)
+
+[node name="PaintBucket" type="Area2D" unique_id=1895478326]
+light_mask = 3
+visibility_layer = 3
+collision_layer = 3
+collision_mask = 3
+script = ExtResource("1_6dku0")
+collectable_name = "Paint Bucket"
+collectable_id = "paint_bucket"
+collectable_decription = "Hmmm, is that really paint in the bucket?Hmmm, is that really paint in the bucket?"
+collectable_icon = "uid://b7h0wnafqpyna"
+collectable_sfx = "common"
+metadata/_custom_type_script = "uid://p8xx8p3xsbqg"
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1924653119]
+light_mask = 3
+visibility_layer = 3
+texture = ExtResource("2_6dku0")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=391360594]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=614823127]
+light_mask = 3
+visibility_layer = 3
+position = Vector2(-1, 2)
+shape = SubResource("RectangleShape2D_lc1tt")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=975051800]
+light_mask = 3
+visibility_layer = 3
+position = Vector2(-0.5, 1.5)
+shape = SubResource("RectangleShape2D_unk5a")
+debug_color = Color(0.827451, 0.39607844, 0, 0.41960785)
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="." unique_id=1114803443]
+light_mask = 3
+visibility_layer = 3
+position = Vector2(-0.5, 1.5)
+shape = SubResource("RectangleShape2D_unk5a")
+debug_color = Color(0.827451, 0.39607844, 0, 0.41960785)
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

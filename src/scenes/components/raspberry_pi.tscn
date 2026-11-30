@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://cn8vfwhm248hn"]
+
+[ext_resource type="PackedScene" uid="uid://bos4u6mri0agg" path="res://scenes/components/campusCard.tscn" id="1_kwk1p"]
+
+[node name="RaspberryPi" unique_id=1656820422 instance=ExtResource("1_kwk1p")]
+collectable_name = "RaspberryPi"
+collectable_id = "raspberry_i"

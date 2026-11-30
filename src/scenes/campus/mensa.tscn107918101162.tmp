@@ -1,0 +1,165 @@
+[gd_scene format=3 uid="uid://bu1g6nu4t4xrl"]
+
+[ext_resource type="Script" uid="uid://cr2tx5ficu0mf" path="res://scenes/campus/mensa.gd" id="1_1jdb4"]
+[ext_resource type="Texture2D" uid="uid://d2n2a20uwhwl2" path="res://assets/game/Campus/mensa.png" id="1_rbh7i"]
+[ext_resource type="Texture2D" uid="uid://dv8t56lu0d2he" path="res://assets/game/Campus/mensa-glass-pane.png" id="2_1bm2b"]
+[ext_resource type="PackedScene" uid="uid://do06mf1ty3gd8" path="res://scenes/characters/npc/lunch_man.tscn" id="3_1u3k3"]
+[ext_resource type="Texture2D" uid="uid://ixj6x6a0ig4" path="res://assets/game/Campus/mensa-overlay.png" id="3_va4w5"]
+[ext_resource type="PackedScene" uid="uid://1rs3y2tkhi6d" path="res://scenes/characters/npc/professor_mensa.tscn" id="4_1jdb4"]
+[ext_resource type="Texture2D" uid="uid://cr7t2j7uidjro" path="res://assets/game/Campus/mensa-food-bay.png" id="4_usfiu"]
+[ext_resource type="PackedScene" uid="uid://bjcsycrdnr30o" path="res://scenes/components/foodTray.tscn" id="5_kouk7"]
+[ext_resource type="PackedScene" uid="uid://bdfexs1ocbnk4" path="res://scenes/buildings/entrance/entrance_mensa_inside.tscn" id="6_g3foy"]
+[ext_resource type="Shader" uid="uid://ci5swg62dm0s5" path="res://scenes/campus/iris_wipe.gdshader" id="12_1jdb4"]
+[ext_resource type="PackedScene" uid="uid://6hruanw6v12k" path="res://scenes/components/ticket_machine.tscn" id="12_1u3k3"]
+[ext_resource type="Script" uid="uid://bhwqtliwasg7o" path="res://scenes/campus/mensa_eating_spot.gd" id="12_j8nje"]
+[ext_resource type="PackedScene" uid="uid://eryr7mhq2520" path="res://scenes/components/spatula.tscn" id="13_1jdb4"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ur8fs"]
+size = Vector2(167.375, 211.1875)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g3foy"]
+size = Vector2(9.25, 42)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_j8nje"]
+shader = ExtResource("12_1jdb4")
+shader_parameter/radius = 1.5
+shader_parameter/center = Vector2(0.5, 0.5)
+shader_parameter/aspect_ratio = Vector2(1.777, 1)
+
+[node name="Mensa" type="Node2D" unique_id=187717965 groups=["inside"]]
+script = ExtResource("1_1jdb4")
+
+[node name="Npc" type="Node2D" parent="." unique_id=238353264]
+
+[node name="LunchLady" parent="Npc" unique_id=2142506259 instance=ExtResource("3_1u3k3")]
+z_index = 1
+position = Vector2(563, 214)
+
+[node name="ProfessorMensa" parent="Npc" unique_id=481753040 instance=ExtResource("4_1jdb4")]
+z_index = 1
+position = Vector2(1291, 567)
+
+[node name="Interior" type="Node2D" parent="." unique_id=809877120]
+metadata/_edit_lock_ = true
+
+[node name="Mensa" type="Sprite2D" parent="Interior" unique_id=337946133]
+position = Vector2(703, 400)
+texture = ExtResource("1_rbh7i")
+metadata/_edit_lock_ = true
+
+[node name="MensaGlassPane" type="Sprite2D" parent="Interior" unique_id=1688874481]
+modulate = Color(1, 1, 1, 0.6901961)
+z_index = 4
+position = Vector2(558, 221)
+texture = ExtResource("2_1bm2b")
+metadata/_edit_lock_ = true
+
+[node name="MensaOverlay" type="Sprite2D" parent="Interior" unique_id=360843992]
+z_index = 10
+position = Vector2(705, 400)
+texture = ExtResource("3_va4w5")
+metadata/_edit_lock_ = true
+
+[node name="MensaFoodBay" type="Sprite2D" parent="Interior" unique_id=433064595]
+z_index = 1
+position = Vector2(601, 238)
+texture = ExtResource("4_usfiu")
+metadata/_edit_lock_ = true
+
+[node name="Objects" type="Node2D" parent="." unique_id=132679988]
+metadata/_edit_lock_ = true
+
+[node name="FoodTray2" parent="Objects" unique_id=1656820422 instance=ExtResource("5_kouk7")]
+z_index = 2
+position = Vector2(790, 241)
+collectable_id = "food_tray"
+metadata/_edit_lock_ = true
+
+[node name="TicketMachine" parent="Objects" unique_id=1467590858 instance=ExtResource("12_1u3k3")]
+position = Vector2(1166, 176)
+old_card_id = "diego_campus_card"
+new_card_id = "new_diego_campus_card"
+new_card_name = "Campus Card"
+new_card_description = "Diego's campus card now has 50 euros"
+new_card_icon = "res://assets/game/Objects/diego_campus_card.png"
+new_card_sfx = "res://assets/game/Audio/5pixels_example_se_picked_up.mp3"
+metadata/_edit_lock_ = true
+
+[node name="Spatula" parent="Objects" unique_id=1676486983 instance=ExtResource("13_1jdb4")]
+position = Vector2(133, 525)
+collectable_id = "spatula"
+
+[node name="Entrance" type="Node2D" parent="." unique_id=1050631332]
+metadata/_edit_lock_ = true
+
+[node name="EntranceMensaInside" parent="Entrance" unique_id=1770053568 instance=ExtResource("6_g3foy")]
+position = Vector2(1166, 354)
+target_scene_path = "uid://bw54j4od686tr"
+spawn_point_name = "OutsideMensa"
+required_item_name = "Campus Card"
+required_item_id = "diego_campus_card"
+metadata/_edit_lock_ = true
+
+[node name="InsideMensa" type="Marker2D" parent="Entrance" unique_id=1571203759]
+position = Vector2(1167, 326)
+
+[node name="MapCollision" type="Node2D" parent="." unique_id=442789364]
+metadata/_edit_lock_ = true
+
+[node name="StaticBody2D" type="StaticBody2D" parent="MapCollision" unique_id=124283715]
+metadata/_edit_lock_ = true
+
+[node name="Walls" type="CollisionPolygon2D" parent="MapCollision/StaticBody2D" unique_id=894600796]
+position = Vector2(1007, 222)
+build_mode = 1
+polygon = PackedVector2Array(-32, -1, 69, -1, 69.26196, -51.63774, 247.26196, -51.63774, 247, 120, 179, 121, 180, 137, 140, 137, 141, 121, 72, 121, 72, 51, -33, 51, -31.738037, 161.36226, -426.73804, 161.36226, -426.73804, 284.36224, -398.73804, 284.36224, -398.73804, 338.36224, -278.73804, 338.36224, -278.73804, 283.36224, 304.26196, 283.36224, 304.26196, 523.36224, -966.73804, 523.36224, -966.73804, 282.36224, -612.73804, 282.36224, -612.73804, 50.36226, -200, 50, -200, -52, -32, -52)
+metadata/_edit_lock_ = true
+
+[node name="TablesNChairs" type="CollisionShape2D" parent="MapCollision/StaticBody2D" unique_id=279215288]
+position = Vector2(163.75, 705.75)
+shape = SubResource("RectangleShape2D_ur8fs")
+metadata/_edit_lock_ = true
+
+[node name="TablesNChairs2" type="CollisionShape2D" parent="MapCollision/StaticBody2D" unique_id=1409132674]
+position = Vector2(410, 702.875)
+shape = SubResource("RectangleShape2D_ur8fs")
+metadata/_edit_lock_ = true
+
+[node name="TablesNChairs3" type="CollisionShape2D" parent="MapCollision/StaticBody2D" unique_id=1741447276]
+position = Vector2(697.6875, 705.1875)
+shape = SubResource("RectangleShape2D_ur8fs")
+metadata/_edit_lock_ = true
+
+[node name="TablesNChairs4" type="CollisionShape2D" parent="MapCollision/StaticBody2D" unique_id=2077261898]
+position = Vector2(965.625, 706.59375)
+shape = SubResource("RectangleShape2D_ur8fs")
+metadata/_edit_lock_ = true
+
+[node name="TablesNChairs5" type="CollisionPolygon2D" parent="MapCollision/StaticBody2D" unique_id=1048159226]
+position = Vector2(1223, 712)
+polygon = PackedVector2Array(-95, -111, 69, -111, 76, 88, -87, 88, -87, 4, -55, 4, -56, -59, -94, -59)
+metadata/_edit_lock_ = true
+
+[node name="MensaEatingSpot" type="Area2D" parent="." unique_id=1861509704]
+position = Vector2(1137, 681)
+collision_mask = 3
+script = ExtResource("12_j8nje")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MensaEatingSpot" unique_id=1073833237]
+position = Vector2(19.625, -2)
+shape = SubResource("RectangleShape2D_g3foy")
+metadata/_edit_lock_ = true
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=980224179]
+
+[node name="IrisWipe" type="ColorRect" parent="CanvasLayer" unique_id=796286599]
+unique_name_in_owner = true
+material = SubResource("ShaderMaterial_j8nje")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+metadata/_edit_lock_ = true
+
+[connection signal="body_entered" from="MensaEatingSpot" to="MensaEatingSpot" method="_on_body_entered"]

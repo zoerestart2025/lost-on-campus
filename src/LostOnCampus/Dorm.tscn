@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://bd6s87y8uqlue"]
+
+[ext_resource type="PackedScene" uid="uid://b2ljv7lu45umv" path="res://scenes/campus/dorm.tscn" id="1_7kp7d"]
+
+[node name="Dorm" type="Node2D" unique_id=1907164070 groups=["inside"]]
+
+[node name="Dorm" parent="." unique_id=1294824793 groups=["inside"] instance=ExtResource("1_7kp7d")]

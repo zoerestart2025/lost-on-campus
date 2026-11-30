@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://chm4kiaueabou"]
+
+[ext_resource type="Script" uid="uid://6nhc2vniy32f" path="res://autoload/laptop_window/laptop_screen.gd" id="1_7ulse"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1t5p7"]
+bg_color = Color(1, 1, 1, 1)
+
+[node name="LaptopScreen" type="CanvasLayer" unique_id=2106584233]
+script = ExtResource("1_7ulse")
+
+[node name="Panel" type="Panel" parent="." unique_id=991646024]
+process_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_1t5p7")
+
+[node name="Label" type="Label" parent="Panel" unique_id=438562772]
+layout_mode = 0
+offset_left = 160.0
+offset_top = 88.0
+offset_right = 519.0
+offset_bottom = 138.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "Herzlich Willkommen in TH Aschaffenburg"
+
+[node name="Enroll" type="Button" parent="Panel" unique_id=1947398128]
+layout_mode = 0
+offset_left = 464.0
+offset_top = 264.0
+offset_right = 544.0
+offset_bottom = 304.0
+text = "Enroll"
+
+[node name="Back" type="Button" parent="Panel" unique_id=1170726554]
+layout_mode = 0
+offset_left = 120.0
+offset_top = 264.0
+offset_right = 200.0
+offset_bottom = 304.0
+text = "Back"
+
+[connection signal="pressed" from="Panel/Enroll" to="." method="_on_enroll_pressed"]
+[connection signal="pressed" from="Panel/Back" to="." method="_on_back_pressed"]

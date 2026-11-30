@@ -1,0 +1,149 @@
+[gd_scene format=3 uid="uid://dylssfvkpoem0"]
+
+[ext_resource type="Script" uid="uid://dcnfmk2wopxic" path="res://scenes/buildings/entrance/entrance.gd" id="1_jnokv"]
+[ext_resource type="Texture2D" uid="uid://dokar7na4rq25" path="res://assets/game/Spritesheets/portal.png" id="1_r7vat"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jnokv"]
+atlas = ExtResource("1_r7vat")
+region = Rect2(0, 0, 124, 125)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_swyx0"]
+atlas = ExtResource("1_r7vat")
+region = Rect2(124, 0, 124, 125)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vw4is"]
+atlas = ExtResource("1_r7vat")
+region = Rect2(248, 0, 124, 125)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_unlop"]
+atlas = ExtResource("1_r7vat")
+region = Rect2(372, 0, 124, 125)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bughv"]
+atlas = ExtResource("1_r7vat")
+region = Rect2(0, 125, 124, 125)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4yexk"]
+atlas = ExtResource("1_r7vat")
+region = Rect2(124, 125, 124, 125)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vw5ja"]
+atlas = ExtResource("1_r7vat")
+region = Rect2(248, 125, 124, 125)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xlabh"]
+atlas = ExtResource("1_r7vat")
+region = Rect2(372, 125, 124, 125)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v1k67"]
+atlas = ExtResource("1_r7vat")
+region = Rect2(0, 250, 124, 125)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mbk30"]
+atlas = ExtResource("1_r7vat")
+region = Rect2(124, 250, 124, 125)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ru4wy"]
+atlas = ExtResource("1_r7vat")
+region = Rect2(248, 250, 124, 125)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_smtht"]
+atlas = ExtResource("1_r7vat")
+region = Rect2(372, 250, 124, 125)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ig08g"]
+atlas = ExtResource("1_r7vat")
+region = Rect2(0, 375, 124, 125)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r7ujq"]
+atlas = ExtResource("1_r7vat")
+region = Rect2(124, 375, 124, 125)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_odo34"]
+atlas = ExtResource("1_r7vat")
+region = Rect2(248, 375, 124, 125)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6yyv5"]
+atlas = ExtResource("1_r7vat")
+region = Rect2(372, 375, 124, 125)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_tfbt5"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jnokv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_swyx0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vw4is")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_unlop")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bughv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4yexk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vw5ja")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xlabh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_v1k67")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mbk30")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ru4wy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_smtht")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ig08g")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_r7ujq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_odo34")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6yyv5")
+}],
+"loop": true,
+"name": &"portal_idle",
+"speed": 11.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_2r21s"]
+radius = 34.132095
+
+[node name="Portal" type="Node2D" unique_id=1566865270]
+z_index = 1
+script = ExtResource("1_jnokv")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1737109516]
+position = Vector2(-9, -3)
+scale = Vector2(1.0120968, 1.0459999)
+sprite_frames = SubResource("SpriteFrames_tfbt5")
+animation = &"portal_idle"
+autoplay = "portal_idle"
+frame_progress = 0.08529823
+
+[node name="Area2D" type="Area2D" parent="." unique_id=493970480]
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1743010783]
+position = Vector2(-5, -12)
+shape = SubResource("CircleShape2D_2r21s")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_body_entered"]
+[connection signal="body_exited" from="Area2D" to="." method="_on_body_exited"]

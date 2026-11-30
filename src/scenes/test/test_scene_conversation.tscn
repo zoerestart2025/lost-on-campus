@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://ctiu6fxdlthyv"]
+
+[ext_resource type="Texture2D" uid="uid://cp4mthgkme861" path="res://assets/game/Campus/campus.jpeg" id="2_liuaw"]
+[ext_resource type="Script" uid="uid://ca3py8j42dy8t" path="res://scenes/characters/npc/npc2.gd" id="3_nwj1t"]
+[ext_resource type="PackedScene" uid="uid://bwrk3uffdf2of" path="res://scenes/characters/npc/npc.tscn" id="3_yijkv"]
+[ext_resource type="PackedScene" uid="uid://bos4u6mri0agg" path="res://scenes/components/campusCard.tscn" id="5_ktl42"]
+
+[node name="TestSceneConversation" type="Node2D" unique_id=1479814542]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=987019803]
+position = Vector2(808, 557.75)
+scale = Vector2(1, 1.0599623)
+texture = ExtResource("2_liuaw")
+
+[node name="Npc" parent="." unique_id=1207392016 instance=ExtResource("3_yijkv")]
+position = Vector2(365, 355)
+
+[node name="Npc2" parent="." unique_id=1561277331 instance=ExtResource("3_yijkv")]
+position = Vector2(508, 469)
+script = ExtResource("3_nwj1t")
+
+[node name="Npc3" parent="." unique_id=444011271 instance=ExtResource("3_yijkv")]
+position = Vector2(681, 407)
+
+[node name="CollectableComponent" parent="." unique_id=1656820422 instance=ExtResource("5_ktl42")]
+position = Vector2(291, 299)
+collectable_name = "CampusCard"
+collactable_id = "CampusCard"
+collactable_decription = "This is necessary to enter the building 2"

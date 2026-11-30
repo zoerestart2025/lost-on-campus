@@ -1,0 +1,126 @@
+[gd_scene format=3 uid="uid://behcytp38ncg5"]
+
+[ext_resource type="PackedScene" uid="uid://bwrk3uffdf2of" path="res://scenes/characters/npc/npc.tscn" id="1_hwv8r"]
+[ext_resource type="Script" uid="uid://m1wm10utdl0r" path="res://scenes/characters/npc/npc_nellie.gd" id="2_yo004"]
+[ext_resource type="Texture2D" uid="uid://devcy2lrkdjvb" path="res://assets/game/Spritesheets/basic_character_sprites.png" id="3_jxdrb"]
+[ext_resource type="Texture2D" uid="uid://bl2lk3rjh8bqy" path="res://assets/game/Spritesheets/erika.png" id="4_0mb87"]
+[ext_resource type="Texture2D" uid="uid://pbpdd41l5m4o" path="res://assets/game/Spritesheets/idle_erika.png" id="5_y6rde"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uvadq"]
+atlas = ExtResource("3_jxdrb")
+region = Rect2(0, 48, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qj1q0"]
+atlas = ExtResource("3_jxdrb")
+region = Rect2(48, 48, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ww4cw"]
+atlas = ExtResource("4_0mb87")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i0s2t"]
+atlas = ExtResource("5_y6rde")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5ik87"]
+atlas = ExtResource("5_y6rde")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3u7mg"]
+atlas = ExtResource("5_y6rde")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_843ge"]
+atlas = ExtResource("5_y6rde")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wgpe1"]
+atlas = ExtResource("3_jxdrb")
+region = Rect2(0, 96, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gag0q"]
+atlas = ExtResource("3_jxdrb")
+region = Rect2(48, 96, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sf5dd"]
+atlas = ExtResource("3_jxdrb")
+region = Rect2(0, 144, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cx3e3"]
+atlas = ExtResource("3_jxdrb")
+region = Rect2(48, 144, 48, 48)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_408gq"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uvadq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qj1q0")
+}],
+"loop": true,
+"name": &"npc_back",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ww4cw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i0s2t")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5ik87")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3u7mg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_843ge")
+}],
+"loop": true,
+"name": &"npc_front",
+"speed": 4.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wgpe1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gag0q")
+}],
+"loop": true,
+"name": &"npc_left",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sf5dd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cx3e3")
+}],
+"loop": true,
+"name": &"npc_right",
+"speed": 1.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_jxdrb"]
+radius = 13.0
+
+[node name="Nellie" unique_id=1207392016 instance=ExtResource("1_hwv8r")]
+script = ExtResource("2_yo004")
+
+[node name="AnimatedSprite2D" parent="." index="0" unique_id=827042849]
+position = Vector2(-1, -24)
+scale = Vector2(1.5260416, 1.40625)
+sprite_frames = SubResource("SpriteFrames_408gq")
+frame_progress = 0.014454701
+
+[node name="CollisionShape2D" parent="." index="1" unique_id=116408066]
+position = Vector2(-1, -19)
+shape = SubResource("CircleShape2D_jxdrb")
+
+[node name="CollisionShape2D" parent="Area2D" parent_id_path=PackedInt32Array(370404405) index="0" unique_id=825163162]
+position = Vector2(-1, -6)

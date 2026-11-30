@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://dg10n2sxc4u7w"]
+
+[ext_resource type="Script" uid="uid://dcnfmk2wopxic" path="res://scenes/buildings/entrance/entrance.gd" id="1_7esen"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3r5ve"]
+size = Vector2(29.09375, 16)
+
+[node name="Entrance" type="Area2D" unique_id=1770053568]
+collision_mask = 2
+script = ExtResource("1_7esen")
+target_scene_path = "uid://e05m1fw4otkl"
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1435302889]
+position = Vector2(1.9073486e-06, 0)
+scale = Vector2(0.013541668, 0.008859358)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=482849911]
+shape = SubResource("RectangleShape2D_3r5ve")
+debug_color = Color(0.72771484, 0.24382496, 1, 0.41960785)
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]

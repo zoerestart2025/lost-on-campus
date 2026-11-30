@@ -1,0 +1,202 @@
+[gd_scene format=3 uid="uid://dslccuu1p7nv6"]
+
+[ext_resource type="Script" uid="uid://cn5bscepfmqx7" path="res://scenes/ui/intro/intro_menu.gd" id="1_8r880"]
+[ext_resource type="Texture2D" uid="uid://f4ufbxhn7enu" path="res://assets/game/Intro/5pixels_ui_start_menu.png" id="1_t1hgg"]
+[ext_resource type="AudioStream" uid="uid://dymlamq2um8xb" path="res://assets/game/Audio/start_menu_music.mp3" id="2_1awyg"]
+[ext_resource type="Texture2D" uid="uid://diuy8mxywftjm" path="res://assets/game/Intro/5pixels_ui_arrow.png" id="2_xcpsu"]
+[ext_resource type="FontFile" uid="uid://dp3h65w46yb1q" path="res://assets/game/UI/super-mario-rpg-font.ttf" id="3_xl841"]
+
+[sub_resource type="FontVariation" id="FontVariation_1awyg"]
+spacing_glyph = 3
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8r880"]
+bg_color = Color(1, 1, 1, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.03137255, 0.08235294, 0.28627452, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+corner_detail = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jf643"]
+bg_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+corner_detail = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_log7w"]
+bg_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+corner_detail = 20
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_jjrtg"]
+
+[sub_resource type="FontVariation" id="FontVariation_tdrpb"]
+spacing_glyph = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ljlk5"]
+bg_color = Color(1, 1, 1, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.03137255, 0.08235294, 0.28627452, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+corner_detail = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jjrtg"]
+bg_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+corner_detail = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cdwry"]
+bg_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+corner_detail = 20
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_fwqiu"]
+
+[sub_resource type="FontVariation" id="FontVariation_xl841"]
+spacing_glyph = 2
+
+[node name="StartMenu" type="Control" unique_id=83513015 groups=["opening"]]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_8r880")
+next_scene = "uid://duib1lpl2dfo"
+menu_music = ExtResource("2_1awyg")
+
+[node name="Background" type="TextureRect" parent="." unique_id=578269150]
+layout_mode = 0
+offset_right = 640.0
+offset_bottom = 360.0
+texture = ExtResource("1_t1hgg")
+expand_mode = 3
+stretch_mode = 5
+
+[node name="LostOnCampus" type="Label" parent="." unique_id=1026929247]
+layout_mode = 0
+offset_left = 213.0
+offset_top = 15.0
+offset_right = 431.0
+offset_bottom = 174.0
+theme_override_colors/font_color = Color(0.09600001, 0.8, 0.7648, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/line_spacing = 15
+theme_override_constants/outline_size = 16
+theme_override_fonts/font = ExtResource("3_xl841")
+theme_override_font_sizes/font_size = 60
+text = "LOST
+ON
+CAMPUS"
+horizontal_alignment = 1
+
+[node name="StartGame" type="Label" parent="." unique_id=1940471048]
+layout_mode = 0
+offset_left = 405.0
+offset_top = 269.0
+offset_right = 620.0
+offset_bottom = 304.0
+theme_override_colors/font_color = Color(0.9506038, 0.98878247, 0.9982001, 1)
+theme_override_colors/font_shadow_color = Color(0.7198076, 0.20297778, 0.31126684, 0)
+theme_override_colors/font_outline_color = Color(0.0064497297, 0.03801594, 0.11200615, 1)
+theme_override_constants/outline_size = 8
+theme_override_fonts/font = SubResource("FontVariation_1awyg")
+theme_override_font_sizes/font_size = 25
+text = "START GAME?"
+
+[node name="YesButton" type="Button" parent="." unique_id=881019582]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 410.0
+offset_top = 310.0
+offset_right = 478.0
+offset_bottom = 341.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 23
+theme_override_styles/normal = SubResource("StyleBoxFlat_8r880")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_jf643")
+theme_override_styles/hover = SubResource("StyleBoxFlat_log7w")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_jjrtg")
+
+[node name="Label" type="Label" parent="YesButton" unique_id=1825362570]
+layout_mode = 0
+offset_top = -1.0
+offset_right = 68.0
+offset_bottom = 31.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 3
+theme_override_fonts/font = SubResource("FontVariation_tdrpb")
+theme_override_font_sizes/font_size = 23
+text = "YES"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="NoButton" type="Button" parent="." unique_id=713054453]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 528.0
+offset_top = 310.0
+offset_right = 596.0
+offset_bottom = 341.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 23
+theme_override_styles/normal = SubResource("StyleBoxFlat_ljlk5")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_jjrtg")
+theme_override_styles/hover = SubResource("StyleBoxFlat_cdwry")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_fwqiu")
+
+[node name="Label" type="Label" parent="NoButton" unique_id=420326410]
+layout_mode = 0
+offset_top = -1.0
+offset_right = 68.0
+offset_bottom = 31.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 3
+theme_override_fonts/font = SubResource("FontVariation_xl841")
+theme_override_font_sizes/font_size = 23
+text = "NO"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="YesArrow" type="TextureRect" parent="." unique_id=2143509844]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 379.0
+offset_top = 303.0
+offset_right = 445.0
+offset_bottom = 347.0
+mouse_filter = 2
+texture = ExtResource("2_xcpsu")
+expand_mode = 1
+
+[node name="NoArrow" type="TextureRect" parent="." unique_id=409119309]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 497.0
+offset_top = 304.0
+offset_right = 563.0
+offset_bottom = 348.0
+mouse_filter = 2
+texture = ExtResource("2_xcpsu")
+expand_mode = 1

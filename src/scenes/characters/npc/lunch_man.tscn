@@ -1,0 +1,121 @@
+[gd_scene format=3 uid="uid://do06mf1ty3gd8"]
+
+[ext_resource type="PackedScene" uid="uid://bwrk3uffdf2of" path="res://scenes/characters/npc/npc.tscn" id="1_csjly"]
+[ext_resource type="Script" uid="uid://crmx3i4io8wi" path="res://scenes/characters/npc/npc_lunch_man.gd" id="2_5tgk7"]
+[ext_resource type="Texture2D" uid="uid://devcy2lrkdjvb" path="res://assets/game/Spritesheets/basic_character_sprites.png" id="3_nqr4r"]
+[ext_resource type="Texture2D" uid="uid://dlh2chm8ovnkr" path="res://assets/game/Spritesheets/Lunch_lady.png" id="4_al7wf"]
+[ext_resource type="Texture2D" uid="uid://ciq03ufj0sw18" path="res://assets/game/Spritesheets/idle_lunchman.png" id="5_ckveo"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uvadq"]
+atlas = ExtResource("3_nqr4r")
+region = Rect2(0, 48, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qj1q0"]
+atlas = ExtResource("3_nqr4r")
+region = Rect2(48, 48, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wl81l"]
+atlas = ExtResource("4_al7wf")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ucxkg"]
+atlas = ExtResource("5_ckveo")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qrkd6"]
+atlas = ExtResource("5_ckveo")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vjwvu"]
+atlas = ExtResource("5_ckveo")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2m2dy"]
+atlas = ExtResource("5_ckveo")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wgpe1"]
+atlas = ExtResource("3_nqr4r")
+region = Rect2(0, 96, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gag0q"]
+atlas = ExtResource("3_nqr4r")
+region = Rect2(48, 96, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sf5dd"]
+atlas = ExtResource("3_nqr4r")
+region = Rect2(0, 144, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cx3e3"]
+atlas = ExtResource("3_nqr4r")
+region = Rect2(48, 144, 48, 48)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_0wxia"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uvadq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qj1q0")
+}],
+"loop": true,
+"name": &"npc_back",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wl81l")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ucxkg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qrkd6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vjwvu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2m2dy")
+}],
+"loop": true,
+"name": &"npc_front",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wgpe1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gag0q")
+}],
+"loop": true,
+"name": &"npc_left",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sf5dd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cx3e3")
+}],
+"loop": true,
+"name": &"npc_right",
+"speed": 1.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_csjly"]
+size = Vector2(44, 110.875)
+
+[node name="LunchMan" unique_id=1207392016 instance=ExtResource("1_csjly")]
+script = ExtResource("2_5tgk7")
+
+[node name="AnimatedSprite2D" parent="." index="0" unique_id=827042849]
+sprite_frames = SubResource("SpriteFrames_0wxia")
+frame_progress = 0.8130852
+
+[node name="CollisionShape2D" parent="Area2D" parent_id_path=PackedInt32Array(370404405) index="0" unique_id=825163162]
+position = Vector2(0, 44.5625)
+shape = SubResource("RectangleShape2D_csjly")
